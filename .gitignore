@@ -6,3 +6,4 @@ public/uploads/*
 .DS_Store
 *.log
 probarTokens.js
+crearUsuariosPrueba.js

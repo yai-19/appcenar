@@ -1,0 +1,63 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="mb-3">Crear cuenta</h3>
+        <form method="POST" action="/auth/register" enctype="multipart/form-data">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" name="firstName" class="form-control" value="{{old.firstName}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Apellido</label>
+              <input type="text" name="lastName" class="form-control" value="{{old.lastName}}" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Teléfono</label>
+              <input type="text" name="phone" class="form-control" value="{{old.phone}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Correo</label>
+              <input type="email" name="email" class="form-control" value="{{old.email}}" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nombre de usuario</label>
+              <input type="text" name="userName" class="form-control" value="{{old.userName}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Registrarme como</label>
+              <select name="role" class="form-select" required>
+                <option value="">Selecciona un rol</option>
+                <option value="Client" {{#if (eq old.role "Client")}}selected{{/if}}>Cliente</option>
+                <option value="Delivery" {{#if (eq old.role "Delivery")}}selected{{/if}}>Delivery</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Foto de perfil</label>
+            <input type="file" name="profileImage" class="form-control" accept="image/*" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Contraseña</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Confirmar contraseña</label>
+              <input type="password" name="confirmPassword" class="form-control" required>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between">
+            <a href="/auth/login" class="btn btn-outline-secondary">Volver al login</a>
+            <button class="btn btn-primary">Crear cuenta</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

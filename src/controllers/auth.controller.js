@@ -5,8 +5,8 @@ const Role = require('../models/Role');
 const homeByRole = require('../utils/homeByRole');
 const { appUrl } = require('../config/env');
 const { filePath } = require('../middlewares/upload');
-const { createToken, consumeToken } = require('../services/token.service');
-const { sendActivationEmail } = require('../services/mail.service');
+const { createToken, peekToken, consumeToken } = require('../services/token.service');
+const { sendActivationEmail, sendResetPasswordEmail } = require('../services/mail.service');
 
 const removeFile = (file) => {
   if (file) fs.unlink(file.path, () => {});
@@ -122,4 +122,64 @@ const activate = async (req, res) => {
   res.redirect('/auth/login');
 };
 
-module.exports = { login, logout, showRegister, register, activate };
+// GET /auth/forgot-password
+const showForgot = (_req, res) => res.render('auth/forgot-password', { title: 'Restablecer contraseña' });
+
+// POST /auth/forgot-password
+// Siempre muestra el mismo mensaje: así no se revela qué usuarios existen.
+const forgotPassword = async (req, res) => {
+  const id = req.body.userNameOrEmail.trim().toLowerCase();
+  const user = await User.findOne({ $or: [{ userName: id }, { email: id }] });
+
+  if (user) {
+    try {
+      const token = await createToken(user.id, 'reset', 60); // vale 1 hora
+      await sendResetPasswordEmail(user.email, user.firstName, `${appUrl}/auth/reset-password/${token}`);
+    } catch (err) {
+      console.error('No se pudo enviar el correo de recuperación:', err.message);
+    }
+  }
+
+  req.flash('success', 'Si el usuario existe, te enviamos un correo con el enlace para restablecer tu contraseña');
+  res.redirect('/auth/login');
+};
+
+// GET /auth/reset-password/:token  (enlace del correo)
+const showReset = async (req, res) => {
+  try {
+    await peekToken(req.params.token, 'reset'); // solo verifica, no gasta el token
+  } catch (err) {
+    if (!err.status) throw err;
+    req.flash('error', err.message);
+    return res.redirect('/auth/login');
+  }
+  res.render('auth/reset-password', { title: 'Nueva contraseña', token: req.params.token });
+};
+
+// POST /auth/reset-password/:token
+const resetPassword = async (req, res) => {
+  let doc;
+  try {
+    doc = await consumeToken(req.params.token, 'reset'); // el token queda inutilizable
+  } catch (err) {
+    if (!err.status) throw err;
+    req.flash('error', err.message);
+    return res.redirect('/auth/login');
+  }
+
+  await User.findByIdAndUpdate(doc.user, { password: await bcrypt.hash(req.body.password, 10) });
+  req.flash('success', 'Contraseña actualizada. Ya puedes iniciar sesión');
+  res.redirect('/auth/login');
+};
+
+module.exports = {
+  login,
+  logout,
+  showRegister,
+  register,
+  activate,
+  showForgot,
+  forgotPassword,
+  showReset,
+  resetPassword,
+};

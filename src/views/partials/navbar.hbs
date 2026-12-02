@@ -1,7 +1,12 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
   <div class="container">
     <a class="navbar-brand" href="/">AppCenar</a>
-    <form method="POST" action="/auth/logout" class="ms-auto d-flex align-items-center">
+    {{!-- Cada rol agrega aquí sus opciones de menú --}}
+    <ul class="navbar-nav me-auto">
+      {{#if (eq sessionUser.role "Client")}}<li class="nav-item"><a class="nav-link" href="/client/profile">Mi perfil</a></li>{{/if}}
+      {{#if (eq sessionUser.role "Delivery")}}<li class="nav-item"><a class="nav-link" href="/delivery/profile">Mi perfil</a></li>{{/if}}
+    </ul>
+    <form method="POST" action="/auth/logout" class="d-flex align-items-center">
       <span class="text-white me-3">{{sessionUser.userName}} ({{sessionUser.role}})</span>
       <button class="btn btn-outline-light btn-sm">Cerrar sesión</button>
     </form>

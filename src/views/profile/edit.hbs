@@ -1,0 +1,38 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="mb-3">Mi perfil</h3>
+        <form method="POST" action="{{action}}" enctype="multipart/form-data">
+          <div class="text-center mb-3">
+            {{#if profileImage}}
+              <img src="{{profileImage}}" alt="Foto de perfil" class="rounded-circle border" style="width:120px;height:120px;object-fit:cover">
+            {{else}}
+              <div class="text-muted">Sin foto de perfil</div>
+            {{/if}}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="firstName" class="form-control" value="{{firstName}}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Apellido</label>
+            <input type="text" name="lastName" class="form-control" value="{{lastName}}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="phone" class="form-control" value="{{phone}}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Foto de perfil (opcional)</label>
+            <input type="file" name="profileImage" class="form-control" accept="image/*">
+          </div>
+          <div class="d-flex justify-content-between">
+            <a href="{{homeUrl}}" class="btn btn-outline-secondary">Volver al Home</a>
+            <button class="btn btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

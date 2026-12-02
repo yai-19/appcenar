@@ -27,4 +27,17 @@ const registerRules = [
   }),
 ];
 
-module.exports = { loginRules, registerRules };
+const forgotRules = [
+  body('userNameOrEmail').trim().notEmpty().withMessage('El correo o nombre de usuario es requerido'),
+];
+
+const resetRules = [
+  body('password')
+    .notEmpty().withMessage('La contraseña es requerida').bail()
+    .isLength({ min: 6 }).withMessage('La contraseña debe tener al menos 6 caracteres'),
+  body('confirmPassword')
+    .notEmpty().withMessage('Debes confirmar la contraseña').bail()
+    .custom((value, { req }) => value === req.body.password).withMessage('Las contraseñas no coinciden'),
+];
+
+module.exports = { loginRules, registerRules, forgotRules, resetRules };

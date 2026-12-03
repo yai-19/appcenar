@@ -5,6 +5,8 @@ const validate = require('../middlewares/validate');
 const { uploadSingle } = require('../middlewares/upload');
 const { loginRules, registerRules, forgotRules, resetRules } = require('../validators/auth.validator');
 const ctrl = require('../controllers/auth.controller');
+const { registerCommerceRules } = require('../validators/commerceRegister.validator');
+const commerceRegister = require('../controllers/commerceRegister.controller');
 
 // Login (si ya hay sesión, se redirige al Home del rol)
 router.get('/login', redirectIfAuth, (_req, res) => res.render('auth/login', { title: 'Iniciar sesión' }));
@@ -23,5 +25,9 @@ router.get('/forgot-password', redirectIfAuth, ctrl.showForgot);
 router.post('/forgot-password', redirectIfAuth, forgotRules, validate, ctrl.forgotPassword);
 router.get('/reset-password/:token', redirectIfAuth, ctrl.showReset);
 router.post('/reset-password/:token', redirectIfAuth, resetRules, validate, ctrl.resetPassword);
+
+// Registro de comercio (Multer va antes de las reglas porque es quien lee el formulario)
+router.get('/register-commerce', redirectIfAuth, commerceRegister.showRegisterCommerce);
+router.post('/register-commerce', redirectIfAuth, uploadSingle('logos', 'logo'), registerCommerceRules, validate, commerceRegister.registerCommerce);
 
 module.exports = router;

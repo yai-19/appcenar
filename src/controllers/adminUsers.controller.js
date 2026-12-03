@@ -1,11 +1,13 @@
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const Role = require('../models/Role');
+const Commerce = require('../models/Commerce');
 const { ROLES } = require('../utils/constants');
 
-// Nombres de los campos del modelo Order (Perla) que apuntan al cliente y al delivery.
+// Nombres de los campos del modelo Order (Perla) que apuntan al cliente, al delivery y al comercio.
 // ACORDAR con Perla: si usa otros nombres o otro estado, se cambian aquí.
-const ORDER_FIELDS = { client: 'client', delivery: 'delivery' };
+// "commerce" debe guardar el _id del documento Commerce (no el del User).
+const ORDER_FIELDS = { client: 'client', delivery: 'delivery', commerce: 'commerce' };
 const DELIVERED_STATUS = 'Completed';
 
 // El modelo Order lo crea Perla. Mientras no exista, las cantidades salen en 0.
@@ -18,18 +20,18 @@ const getOrderModel = () => {
   }
 };
 
-// Devuelve { "<userId>": cantidad } para los usuarios del listado
-const countOrders = async (field, userIds, extraMatch = {}) => {
+// Devuelve { "<id>": cantidad } para los ids del listado
+const countOrders = async (field, ids, extraMatch = {}) => {
   const Order = getOrderModel();
-  if (!Order || userIds.length === 0) return {};
+  if (!Order || ids.length === 0) return {};
   const rows = await Order.aggregate([
-    { $match: { [field]: { $in: userIds }, ...extraMatch } },
+    { $match: { [field]: { $in: ids }, ...extraMatch } },
     { $group: { _id: `$${field}`, total: { $sum: 1 } } },
   ]);
   return Object.fromEntries(rows.map((r) => [String(r._id), r.total]));
 };
 
-// Configuración de cada listado (clientes y delivery usan la misma vista)
+// ---------- Clientes y delivery (misma vista) ----------
 const SECTIONS = {
   clients: {
     role: ROLES.CLIENT,
@@ -86,9 +88,49 @@ const setStatus = (key) => async (req, res) => {
   res.redirect(back);
 };
 
+// ---------- Comercios ----------
+// GET /admin/commerces
+const listCommerces = async (_req, res) => {
+  const commerces = (await Commerce.find().populate('user').sort({ createdAt: -1 })).filter((c) => c.user);
+  const counts = await countOrders(ORDER_FIELDS.commerce, commerces.map((c) => c._id));
+
+  const items = commerces.map((c) => ({
+    id: c.id,
+    name: c.name,
+    logo: c.logo,
+    phone: c.phone,
+    openingTime: c.openingTime,
+    closingTime: c.closingTime,
+    email: c.user.email,
+    isActive: c.user.isActive, // el estado vive en el usuario del comercio
+    count: counts[c.id] || 0,
+  }));
+
+  res.render('users/commerces', { title: 'Comercios', items });
+};
+
+// POST /admin/commerces/:id/status   (:id es el id del Commerce)
+const setCommerceStatus = async (req, res) => {
+  const commerce = mongoose.isValidObjectId(req.params.id)
+    ? await Commerce.findById(req.params.id).populate('user')
+    : null;
+  if (!commerce || !commerce.user) {
+    req.flash('error', 'Comercio no encontrado');
+    return res.redirect('/admin/commerces');
+  }
+
+  commerce.user.isActive = req.body.isActive === 'true';
+  await commerce.user.save();
+
+  req.flash('success', `Comercio ${commerce.user.isActive ? 'activado' : 'inactivado'}`);
+  res.redirect('/admin/commerces');
+};
+
 module.exports = {
   listClients: list('clients'),
   listDeliveries: list('deliveries'),
   setClientStatus: setStatus('clients'),
   setDeliveryStatus: setStatus('deliveries'),
+  listCommerces,
+  setCommerceStatus,
 };

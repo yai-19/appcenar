@@ -1,0 +1,45 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="mb-1">Mi perfil</h3>
+        <p class="text-muted">{{name}}</p>
+        <form method="POST" action="/commerce/profile" enctype="multipart/form-data">
+          <div class="text-center mb-3">
+            {{#if logo}}
+              <img src="{{logo}}" alt="Logo" class="rounded border" style="width:120px;height:120px;object-fit:cover">
+            {{else}}
+              <div class="text-muted">Sin logo</div>
+            {{/if}}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Logo del comercio (opcional)</label>
+            <input type="file" name="logo" class="form-control" accept="image/*">
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Hora de apertura</label>
+              <input type="time" name="openingTime" class="form-control" value="{{openingTime}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Hora de cierre</label>
+              <input type="time" name="closingTime" class="form-control" value="{{closingTime}}" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="phone" class="form-control" value="{{phone}}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input type="email" name="email" class="form-control" value="{{email}}" required>
+          </div>
+          <div class="d-flex justify-content-between">
+            <a href="{{homeUrl}}" class="btn btn-outline-secondary">Volver al Home</a>
+            <button class="btn btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

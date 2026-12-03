@@ -11,6 +11,7 @@ router.use('/', require('./profile.routes'));  // Yailyn
 router.use('/admin/admins', require('./admin.routes'));  // Yailyn
 router.use('/admin', require('./adminUsers.routes'));  // Yailyn
 
+
 router.use('/admin/commerce-types', require('./commerceType.routes')); // Perla
 // Cada quien agrega aquí su línea:
 // router.use('/client', require('./client.routes'));    // Perla

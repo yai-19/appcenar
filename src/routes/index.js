@@ -8,7 +8,7 @@ router.get('/', (req, res) =>
 router.use('/auth', require('./auth.routes'));  // Yailyn
 router.use('/', require('./home.routes'));      // TEMPORAL (Homes de cada rol)
 router.use('/', require('./profile.routes'));  // Yailyn
-
+router.use('/admin/commerce-types', require('./commerceType.routes')); // Perla
 // Cada quien agrega aquí su línea:
 // router.use('/client', require('./client.routes'));    // Perla
 // router.use('/commerce', require('./commerce.routes'));// Luis

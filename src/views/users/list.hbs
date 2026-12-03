@@ -1,0 +1,42 @@
+<h3 class="mb-3">{{title}}</h3>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle bg-white shadow-sm">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>{{countLabel}}</th>
+        <th>Teléfono</th>
+        <th>Correo</th>
+        <th>Estado</th>
+        <th class="text-end">Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each items}}
+      <tr>
+        <td>{{firstName}}</td>
+        <td>{{lastName}}</td>
+        <td>{{count}}</td>
+        <td>{{phone}}</td>
+        <td>{{email}}</td>
+        <td>{{#if isActive}}<span class="badge bg-success">Activo</span>{{else}}<span class="badge bg-secondary">Inactivo</span>{{/if}}</td>
+        <td class="text-end">
+          <form method="POST" action="/admin/{{../base}}/{{id}}/status" class="m-0">
+            <input type="hidden" name="isActive" value="{{#if isActive}}false{{else}}true{{/if}}">
+            {{!-- Solo se muestra el botón que corresponde al estado actual --}}
+            {{#if isActive}}
+              <button class="btn btn-sm btn-outline-danger">Inactivar</button>
+            {{else}}
+              <button class="btn btn-sm btn-outline-success">Activar</button>
+            {{/if}}
+          </form>
+        </td>
+      </tr>
+      {{else}}
+      <tr><td colspan="7" class="text-center text-muted">No hay registros</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

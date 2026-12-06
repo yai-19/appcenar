@@ -1,0 +1,50 @@
+<h3 class="mb-3">Confirmar pedido</h3>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-semibold">Dirección de entrega</div>
+      <div class="card-body">
+        {{#if hasAddresses}}
+        <form method="POST" action="/client/checkout" id="confirm-form">
+          {{#each addresses}}
+          <div class="form-check border rounded p-3 mb-2">
+            <input class="form-check-input ms-0 me-2" type="radio" name="addressId" id="addr-{{_id}}" value="{{_id}}" {{#if checked}}checked{{/if}} required>
+            <label class="form-check-label" for="addr-{{_id}}">
+              <strong>{{label}}</strong><br>
+              <span class="small text-muted">{{street}}, {{sector}}, {{city}}. Ref: {{reference}}</span>
+            </label>
+          </div>
+          {{/each}}
+        </form>
+        <a href="/client/addresses/new?next=checkout" class="btn btn-sm btn-outline-secondary">Agregar otra dirección</a>
+        {{else}}
+        <div class="alert alert-warning">Necesitas al menos una dirección para continuar.</div>
+        <a href="/client/addresses/new?next=checkout" class="btn btn-primary">Crear dirección</a>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-header fw-semibold d-flex align-items-center gap-2">
+        {{#if commerce.logo}}<img src="{{commerce.logo}}" alt="{{commerce.name}}" width="32" height="32" class="rounded" style="object-fit:cover">{{/if}}
+        {{commerce.name}}
+      </div>
+      <div class="card-body">
+        {{#each cart.items}}
+        <div class="d-flex justify-content-between mb-1"><span>{{name}}</span><span>{{formatMoney price}}</span></div>
+        {{/each}}
+        <hr>
+        <div class="d-flex justify-content-between"><span>Subtotal</span><span>{{formatMoney totals.subtotal}}</span></div>
+        <div class="d-flex justify-content-between"><span>ITBIS ({{totals.itbis}}%)</span><span>{{formatMoney totals.itbisAmount}}</span></div>
+        <div class="d-flex justify-content-between fw-bold fs-5 mt-2"><span>Total</span><span>{{formatMoney totals.total}}</span></div>
+      </div>
+      <div class="card-footer d-flex gap-2">
+        <a href="/client/commerces/{{commerce.id}}/catalog" class="btn btn-outline-secondary">Volver al catálogo</a>
+        {{#if hasAddresses}}<button class="btn btn-success flex-grow-1" form="confirm-form">Confirmar pedido</button>{{/if}}
+      </div>
+    </div>
+  </div>
+</div>

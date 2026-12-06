@@ -1,89 +1,85 @@
 const fs = require('fs');
 const path = require('path');
 const mongoose = require('mongoose');
-const { validationResult } = require('express-validator');
 const CommerceType = require('../models/CommerceType');
+const Commerce = require('../models/Commerce');
+const AppError = require('../utils/AppError');
+const escapeRegex = require('../utils/escapeRegex');
+const { filePath } = require('../middlewares/upload');
+const { deleteCommerceTypeCascade } = require('../services/commerceTypeCascade.service');
 
-const ICON_DIR = '/uploads/commerce-types/';
+const BASE = '/admin/commerce-types';
 
-// Borra del disco una imagen guardada (ruta tipo "/uploads/commerceTypes/xxx.png")
-const removeFile = (publicPath) => {
+// Borra del disco una imagen ya guardada (ruta tipo "/uploads/commerce-types/xxx.png")
+const removePublicFile = (publicPath) => {
   if (publicPath) fs.unlink(path.join(__dirname, '..', '..', 'public', publicPath), () => {});
 };
+// Borra la imagen que Multer acaba de subir (cuando la operacion no se completa)
+const discardUpload = (req) => {
+  if (req.file) fs.unlink(req.file.path, () => {});
+};
 
-// Devuelve el tipo o lanza 404 (Express 5 captura errores async solos)
 const findOr404 = async (id) => {
   const type = mongoose.isValidObjectId(id) ? await CommerceType.findById(id).lean() : null;
-  if (!type) {
-    const err = new Error('El tipo de comercio no existe');
-    err.status = 404;
-    throw err;
-  }
+  if (!type) throw new AppError(404, 'El tipo de comercio no existe');
   return type;
 };
 
-// Cantidad de comercios por tipo. Hasta que exista el modelo Commerce devuelve 0.
-const countCommerces = async (typeId) => {
-  const Commerce = mongoose.models.Commerce;
-  return Commerce ? Commerce.countDocuments({ commerceType: typeId }) : 0;
-};
+// Nombre repetido sin importar mayusculas ("Comida" y "comida" son el mismo)
+const nameTaken = (name, excludeId) =>
+  CommerceType.exists({
+    name: new RegExp(`^${escapeRegex(name.trim())}$`, 'i'),
+    ...(excludeId && { _id: { $ne: excludeId } }),
+  });
 
-// Si la validación falla: borra la imagen subida, guarda errores y datos viejos
-const handleValidation = (req, res, redirectTo) => {
-  const errors = validationResult(req);
-  if (errors.isEmpty()) return false;
-  if (req.file) removeFile(ICON_DIR + req.file.filename);
-  errors.array().forEach((e) => req.flash('error', e.msg));
+const backWithError = (req, res, message, to) => {
+  discardUpload(req);
+  req.flash('error', message);
   req.session.old = req.body;
-  res.redirect(redirectTo);
-  return true;
+  return res.redirect(to);
 };
 
 // GET /admin/commerce-types
 exports.index = async (_req, res) => {
-  const types = await CommerceType.find().sort({ name: 1 }).lean();
-  for (const t of types) t.commercesCount = await countCommerces(t._id);
+  const [types, counts] = await Promise.all([
+    CommerceType.find().sort({ name: 1 }).lean(),
+    Commerce.aggregate([{ $group: { _id: '$commerceType', total: { $sum: 1 } } }]),
+  ]);
+  const byType = Object.fromEntries(counts.map((c) => [String(c._id), c.total]));
+  types.forEach((t) => (t.commercesCount = byType[String(t._id)] || 0));
   res.render('commerce-types/index', { title: 'Tipos de comercio', types });
 };
 
 // GET /admin/commerce-types/new
 exports.newForm = (_req, res) => {
-  res.render('commerce-types/form', {
-    title: 'Nuevo tipo de comercio',
-    isEdit: false,
-    action: '/admin/commerce-types',
-  });
+  res.render('commerce-types/form', { title: 'Nuevo tipo de comercio', isEdit: false, action: BASE });
 };
 
-// POST /admin/commerce-types
+// POST /admin/commerce-types   (Multer y validate ya corrieron en la ruta)
 exports.create = async (req, res) => {
-  if (handleValidation(req, res, '/admin/commerce-types/new')) return;
-
-  // El icono es obligatorio al crear
-  if (!req.file) {
-    req.flash('error', 'El icono es obligatorio');
-    req.session.old = req.body;
-    return res.redirect('/admin/commerce-types/new');
+  if (!req.file) return backWithError(req, res, 'El icono es obligatorio', `${BASE}/new`);
+  if (await nameTaken(req.body.name)) {
+    return backWithError(req, res, 'Ya existe un tipo de comercio con ese nombre', `${BASE}/new`);
   }
 
   try {
     await CommerceType.create({
       name: req.body.name,
       description: req.body.description,
-      icon: ICON_DIR + req.file.filename,
+      icon: filePath(req.file, 'commerce-types'),
     });
   } catch (err) {
-    removeFile(ICON_DIR + req.file.filename);
+    discardUpload(req);
     if (err.code === 11000) {
       req.flash('error', 'Ya existe un tipo de comercio con ese nombre');
       req.session.old = req.body;
-      return res.redirect('/admin/commerce-types/new');
+      return res.redirect(`${BASE}/new`);
     }
     throw err;
   }
 
   req.flash('success', 'Tipo de comercio creado correctamente');
-  res.redirect('/admin/commerce-types');
+  res.redirect(BASE);
 };
 
 // GET /admin/commerce-types/:id/edit
@@ -92,7 +88,7 @@ exports.editForm = async (req, res) => {
   res.render('commerce-types/form', {
     title: 'Editar tipo de comercio',
     isEdit: true,
-    action: `/admin/commerce-types/${type._id}`,
+    action: `${BASE}/${type._id}`,
     type,
   });
 };
@@ -100,53 +96,51 @@ exports.editForm = async (req, res) => {
 // POST /admin/commerce-types/:id
 exports.update = async (req, res) => {
   const { id } = req.params;
-  if (handleValidation(req, res, `/admin/commerce-types/${id}/edit`)) return;
-
   let type;
   try {
     type = await findOr404(id);
   } catch (err) {
-    if (req.file) removeFile(ICON_DIR + req.file.filename);
+    discardUpload(req);
     throw err;
+  }
+  if (await nameTaken(req.body.name, type._id)) {
+    return backWithError(req, res, 'Ya existe un tipo de comercio con ese nombre', `${BASE}/${id}/edit`);
   }
 
   const data = { name: req.body.name, description: req.body.description };
-  if (req.file) data.icon = ICON_DIR + req.file.filename; // el icono es opcional al editar
+  if (req.file) data.icon = filePath(req.file, 'commerce-types'); // el icono es opcional al editar
 
   try {
     await CommerceType.updateOne({ _id: id }, data, { runValidators: true });
   } catch (err) {
-    if (req.file) removeFile(ICON_DIR + req.file.filename);
+    discardUpload(req);
     if (err.code === 11000) {
       req.flash('error', 'Ya existe un tipo de comercio con ese nombre');
       req.session.old = req.body;
-      return res.redirect(`/admin/commerce-types/${id}/edit`);
+      return res.redirect(`${BASE}/${id}/edit`);
     }
     throw err;
   }
 
-  if (req.file) removeFile(type.icon); // borra el icono anterior
+  if (req.file) removePublicFile(type.icon); // el icono anterior se borra solo si todo se guardo bien
   req.flash('success', 'Tipo de comercio actualizado correctamente');
-  res.redirect('/admin/commerce-types');
+  res.redirect(BASE);
 };
 
-// POST /admin/commerce-types/:id/delete  (hard delete en cascada)
+// POST /admin/commerce-types/:id/delete   (hard delete en cascada)
 exports.remove = async (req, res) => {
   const type = await findOr404(req.params.id);
-
-  // TODO cascada (cuando existan los modelos), en este orden:
-  //   const commerces = await Commerce.find({ commerceType: type._id }).select('_id');
-  //   const ids = commerces.map((c) => c._id);
-  //   await Order.deleteMany({ commerce: { $in: ids } });
-  //   await Favorite.deleteMany({ commerce: { $in: ids } });
-  //   await Product.deleteMany({ commerce: { $in: ids } });
-  //   await Category.deleteMany({ commerce: { $in: ids } });
-  //   await User.deleteMany({ _id: { $in: commerces.map((c) => c.user) } });
-  //   await Commerce.deleteMany({ _id: { $in: ids } });
-
-  await CommerceType.deleteOne({ _id: type._id });
-  removeFile(type.icon);
-
-  req.flash('success', 'Tipo de comercio eliminado junto con sus comercios');
-  res.redirect('/admin/commerce-types');
+  try {
+    const { commerces } = await deleteCommerceTypeCascade(type);
+    req.flash(
+      'success',
+      commerces > 0
+        ? `Tipo de comercio eliminado junto con ${commerces} comercio(s) y todo lo asociado`
+        : 'Tipo de comercio eliminado'
+    );
+  } catch (err) {
+    if (err.status && err.status < 500) req.flash('error', err.message); // p. ej. faltan modelos de Luis
+    else throw err;
+  }
+  res.redirect(BASE);
 };

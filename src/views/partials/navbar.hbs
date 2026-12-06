@@ -3,7 +3,13 @@
     <a class="navbar-brand" href="/">AppCenar</a>
     {{!-- Cada quien agrega aquí las opciones de su rol --}}
     <ul class="navbar-nav me-auto">
-      {{#if (eq sessionUser.role "Client")}}<li class="nav-item"><a class="nav-link" href="/client/profile">Mi perfil</a></li>{{/if}}
+      {{#if (eq sessionUser.role "Client")}}
+        <li class="nav-item"><a class="nav-link" href="/client/home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/client/orders">Mis pedidos</a></li>
+        <li class="nav-item"><a class="nav-link" href="/client/addresses">Mis direcciones</a></li>
+        <li class="nav-item"><a class="nav-link" href="/client/favorites">Mis favoritos</a></li>
+        <li class="nav-item"><a class="nav-link" href="/client/profile">Mi perfil</a></li>
+      {{/if}}
       {{#if (eq sessionUser.role "Delivery")}}<li class="nav-item"><a class="nav-link" href="/delivery/profile">Mi perfil</a></li>{{/if}}
       {{#if (eq sessionUser.role "Admin")}}
         <li class="nav-item"><a class="nav-link" href="/admin/home">Home</a></li>

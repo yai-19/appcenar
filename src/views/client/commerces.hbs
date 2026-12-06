@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">{{type.name}}</h3>
+  <a href="/client/home" class="btn btn-outline-secondary">Volver</a>
+</div>
+
+<form method="GET" action="/client/commerces" class="row g-2 mb-2">
+  <input type="hidden" name="type" value="{{type.id}}">
+  <div class="col-sm-9 col-md-10">
+    <input type="text" name="search" value="{{search}}" class="form-control" placeholder="Buscar comercio por nombre">
+  </div>
+  <div class="col-sm-3 col-md-2 d-grid"><button class="btn btn-primary">Buscar</button></div>
+</form>
+<p class="text-muted">{{countText}}</p>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+  {{#each items}}
+  <div class="col">
+    <div class="card h-100 text-center shadow-sm">
+      <div class="card-body">
+        <a href="/client/commerces/{{id}}/catalog" class="text-decoration-none text-dark">
+          {{#if logo}}
+            <img src="{{logo}}" alt="{{name}}" width="96" height="96" class="rounded mb-2" style="object-fit:cover">
+          {{else}}
+            <div class="bg-secondary-subtle rounded mx-auto mb-2" style="width:96px;height:96px"></div>
+          {{/if}}
+          <h5 class="card-title">{{name}}</h5>
+        </a>
+        <form method="POST" action="/client/favorites/{{id}}{{#if isFavorite}}/delete{{/if}}" class="m-0">
+          <input type="hidden" name="back" value="{{back}}">
+          {{#if isFavorite}}
+            <button class="btn btn-sm btn-warning">★ Quitar de favoritos</button>
+          {{else}}
+            <button class="btn btn-sm btn-outline-warning">☆ Agregar a favoritos</button>
+          {{/if}}
+        </form>
+      </div>
+    </div>
+  </div>
+  {{else}}
+  <div class="col-12"><div class="alert alert-info mb-0">No se encontraron comercios.</div></div>
+  {{/each}}
+</div>

@@ -13,8 +13,8 @@ router.use('/admin', require('./adminUsers.routes'));  // Yailyn
 
 
 router.use('/admin/commerce-types', require('./commerceType.routes')); // Perla
+router.use('/client', require('./client.routes')); // Perla (home, comercios, favoritos, direcciones, carrito, pedidos)
 // Cada quien agrega aquí su línea:
-// router.use('/client', require('./client.routes'));    // Perla
 // router.use('/commerce', require('./commerce.routes'));// Luis
 
 module.exports = router;

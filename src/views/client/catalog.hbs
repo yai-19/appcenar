@@ -1,0 +1,84 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="d-flex align-items-center gap-3">
+    {{#if commerce.logo}}<img src="{{commerce.logo}}" alt="{{commerce.name}}" width="64" height="64" class="rounded" style="object-fit:cover">{{/if}}
+    <div>
+      <h3 class="mb-0">{{commerce.name}}</h3>
+      <small class="text-muted">Horario: {{commerce.openingTime}} - {{commerce.closingTime}}</small>
+    </div>
+  </div>
+  <a href="/client/commerces?type={{commerce.typeId}}" class="btn btn-outline-secondary">Volver</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    {{#each categories}}
+    <h5 class="mt-2">{{name}}</h5>
+    {{#if description}}<p class="text-muted small">{{description}}</p>{{/if}}
+    <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
+      {{#each products}}
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex gap-3">
+            {{#if image}}<img src="{{image}}" alt="{{name}}" width="80" height="80" class="rounded" style="object-fit:cover">{{/if}}
+            <div class="flex-grow-1">
+              <h6 class="mb-1">{{name}}</h6>
+              {{#if description}}<p class="small text-muted mb-1">{{description}}</p>{{/if}}
+              <div class="fw-semibold mb-2">{{formatMoney price}}</div>
+              {{#if inCart}}
+                <span class="badge bg-success">En tu pedido</span>
+              {{else}}
+                <form method="POST" action="/client/cart/add/{{id}}" class="m-0">
+                  <input type="hidden" name="back" value="{{../../back}}">
+                  <button class="btn btn-sm btn-primary">Agregar</button>
+                </form>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <div class="alert alert-info">Este comercio todavía no tiene productos disponibles.</div>
+    {{/each}}
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm sticky-top" style="top:1rem">
+      <div class="card-header fw-semibold">Mi pedido</div>
+      <div class="card-body">
+        {{#if cartOther}}
+          <div class="alert alert-warning small">Tu pedido actual es de otro comercio. Termínalo o vacíalo para pedir aquí.</div>
+          <div class="d-grid gap-2">
+            <a href="/client/checkout" class="btn btn-primary">Ir a mi pedido</a>
+            <form method="POST" action="/client/cart/clear" class="m-0">
+              <input type="hidden" name="back" value="{{back}}">
+              <button class="btn btn-outline-danger w-100">Vaciar mi pedido</button>
+            </form>
+          </div>
+        {{else}}
+          {{#each cart.items}}
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <div>{{name}}</div>
+              <small class="text-muted">{{formatMoney price}}</small>
+            </div>
+            <form method="POST" action="/client/cart/remove/{{id}}" class="m-0">
+              <input type="hidden" name="back" value="{{../back}}">
+              <button class="btn btn-sm btn-outline-danger" title="Quitar">Quitar</button>
+            </form>
+          </div>
+          {{else}}
+          <p class="text-muted mb-0">Aún no has agregado productos.</p>
+          {{/each}}
+
+          {{#if cart.count}}
+          <hr>
+          <div class="d-flex justify-content-between fw-semibold mb-3"><span>Subtotal</span><span>{{formatMoney cart.subtotal}}</span></div>
+          <a href="/client/checkout" class="btn btn-primary w-100">Continuar</a>
+          {{/if}}
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</div>

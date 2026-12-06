@@ -5,7 +5,6 @@ const hasRole = require('../middlewares/hasRole');
 // TEMPORAL: Home de cada rol. Cuando alguien cree el Home real de su rol,
 // borra su línea de esta lista y registra su propia ruta en routes/index.js.
 const HOMES = [
-  { role: 'Client', url: '/client/home' },      // Perla
   { role: 'Commerce', url: '/commerce/home' },  // Luis
   { role: 'Delivery', url: '/delivery/home' },  // Luis
   { role: 'Admin', url: '/admin/home' },        // Luis

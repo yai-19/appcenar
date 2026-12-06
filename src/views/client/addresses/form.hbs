@@ -1,0 +1,41 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="mb-3">{{#if isEdit}}Editar{{else}}Nueva{{/if}} dirección</h3>
+
+        <form method="POST" action="{{action}}">
+          {{#if next}}<input type="hidden" name="next" value="{{next}}">{{/if}}
+
+          <div class="mb-3">
+            <label class="form-label">Nombre de la dirección</label>
+            <input type="text" name="label" class="form-control" placeholder="Casa, Trabajo..." value="{{#if old.label}}{{old.label}}{{else}}{{address.label}}{{/if}}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Calle</label>
+            <input type="text" name="street" class="form-control" value="{{#if old.street}}{{old.street}}{{else}}{{address.street}}{{/if}}" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Sector</label>
+              <input type="text" name="sector" class="form-control" value="{{#if old.sector}}{{old.sector}}{{else}}{{address.sector}}{{/if}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Ciudad</label>
+              <input type="text" name="city" class="form-control" value="{{#if old.city}}{{old.city}}{{else}}{{address.city}}{{/if}}" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Referencia</label>
+            <textarea name="reference" rows="2" class="form-control" required>{{#if old.reference}}{{old.reference}}{{else}}{{address.reference}}{{/if}}</textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary">Guardar</button>
+            <a href="{{#if next}}/client/checkout{{else}}/client/addresses{{/if}}" class="btn btn-outline-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

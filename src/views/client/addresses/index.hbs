@@ -1,0 +1,49 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Mis direcciones</h3>
+  <a href="/client/addresses/new" class="btn btn-primary">Nueva dirección</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-dark">
+        <tr><th>Nombre</th><th>Calle</th><th>Sector</th><th>Ciudad</th><th>Referencia</th><th class="text-end">Acciones</th></tr>
+      </thead>
+      <tbody>
+        {{#each addresses}}
+        <tr>
+          <td class="fw-semibold">{{label}}</td>
+          <td>{{street}}</td>
+          <td>{{sector}}</td>
+          <td>{{city}}</td>
+          <td>{{reference}}</td>
+          <td class="text-end">
+            <a href="/client/addresses/{{_id}}/edit" class="btn btn-sm btn-outline-secondary">Editar</a>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#delete-{{_id}}">Eliminar</button>
+
+            <div class="modal fade text-start" id="delete-{{_id}}" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title">Eliminar dirección</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                  </div>
+                  <div class="modal-body">¿Está seguro que desea eliminar esta dirección?</div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <form method="POST" action="/client/addresses/{{_id}}/delete" class="m-0">
+                      <button class="btn btn-danger">Aceptar</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+        {{else}}
+        <tr><td colspan="6" class="text-center text-muted py-4">Todavía no tienes direcciones registradas</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

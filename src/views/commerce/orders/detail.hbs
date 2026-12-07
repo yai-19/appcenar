@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Detalle del pedido</h3>
+  <a href="/commerce/home" class="btn btn-outline-secondary">Volver</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header d-flex align-items-center gap-3">
+    {{#if order.logo}}<img src="{{order.logo}}" alt="{{order.commerceName}}" width="48" height="48" class="rounded" style="object-fit:cover">{{/if}}
+    <div class="flex-grow-1">
+      <div class="fw-semibold">{{order.commerceName}}</div>
+      <small class="text-muted">{{formatDate order.createdAt}}</small>
+    </div>
+    <span class="badge {{order.status.badge}}">{{order.status.label}}</span>
+  </div>
+  <div class="card-body">
+    {{#each order.items}}
+    <div class="d-flex align-items-center gap-3 mb-3">
+      {{#if image}}<img src="{{image}}" alt="{{name}}" width="56" height="56" class="rounded" style="object-fit:cover">{{/if}}
+      <div class="flex-grow-1">
+        <div>{{name}}</div>
+        <small class="text-muted">{{quantity}} x {{formatMoney price}}</small>
+      </div>
+      <div class="fw-semibold">{{formatMoney lineTotal}}</div>
+    </div>
+    {{/each}}
+    <hr>
+    <div class="d-flex justify-content-between"><span>Subtotal</span><span>{{formatMoney order.subtotal}}</span></div>
+    <div class="d-flex justify-content-between"><span>ITBIS ({{order.itbis}}%)</span><span>{{formatMoney order.itbisAmount}}</span></div>
+    <div class="d-flex justify-content-between fw-bold fs-5 mt-2"><span>Total</span><span>{{formatMoney order.total}}</span></div>
+  </div>
+  {{#if canAssign}}
+  <div class="card-footer">
+    <form method="POST" action="/commerce/orders/{{order.id}}/assign-delivery" class="m-0">
+      <button type="submit" class="btn btn-primary w-100">Asignar delivery</button>
+    </form>
+  </div>
+  {{/if}}
+</div>

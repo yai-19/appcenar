@@ -1,7 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
   <div class="container">
     <a class="navbar-brand" href="/">AppCenar</a>
-    {{!-- Cada quien agrega aquí las opciones de su rol --}}
     <ul class="navbar-nav me-auto">
       {{#if (eq sessionUser.role "Client")}}
         <li class="nav-item"><a class="nav-link" href="/client/home">Home</a></li>
@@ -10,16 +9,24 @@
         <li class="nav-item"><a class="nav-link" href="/client/favorites">Mis favoritos</a></li>
         <li class="nav-item"><a class="nav-link" href="/client/profile">Mi perfil</a></li>
       {{/if}}
-      {{#if (eq sessionUser.role "Delivery")}}<li class="nav-item"><a class="nav-link" href="/delivery/profile">Mi perfil</a></li>{{/if}}
+      {{#if (eq sessionUser.role "Delivery")}}
+        <li class="nav-item"><a class="nav-link" href="/delivery/home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/delivery/profile">Mi perfil</a></li>
+      {{/if}}
       {{#if (eq sessionUser.role "Admin")}}
         <li class="nav-item"><a class="nav-link" href="/admin/home">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="/admin/clients">Clientes</a></li>
         <li class="nav-item"><a class="nav-link" href="/admin/deliveries">Delivery</a></li>
         <li class="nav-item"><a class="nav-link" href="/admin/commerces">Comercios</a></li>
+        <li class="nav-item"><a class="nav-link" href="/admin/configuration">Configuración</a></li>
         <li class="nav-item"><a class="nav-link" href="/admin/admins">Administradores</a></li>
+        <li class="nav-item"><a class="nav-link" href="/admin/commerce-types">Tipos de comercio</a></li>
       {{/if}}
-      {{#if (eq sessionUser.role "Commerce")}} //Luis agrega aqui las opciones de tu rol!!
+      {{#if (eq sessionUser.role "Commerce")}}
+        <li class="nav-item"><a class="nav-link" href="/commerce/home">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="/commerce/profile">Mi perfil</a></li>
+        <li class="nav-item"><a class="nav-link" href="/commerce/categories">Categorías</a></li>
+        <li class="nav-item"><a class="nav-link" href="/commerce/products">Productos</a></li>
       {{/if}}
     </ul>
     <form method="POST" action="/auth/logout" class="d-flex align-items-center">

@@ -1,0 +1,46 @@
+<h3 class="mb-4">Dashboard</h3>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small">Pedidos totales</div>
+      <div class="display-6 fw-bold">{{stats.orders.total}}</div>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small">Pedidos de hoy</div>
+      <div class="display-6 fw-bold">{{stats.orders.today}}</div>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small">Productos creados</div>
+      <div class="display-6 fw-bold">{{stats.products}}</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h5 class="card-title">Comercios</h5>
+      <div class="d-flex justify-content-between"><span>Activos</span><span class="badge bg-success">{{stats.commerces.active}}</span></div>
+      <div class="d-flex justify-content-between mt-2"><span>Inactivos</span><span class="badge bg-secondary">{{stats.commerces.inactive}}</span></div>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h5 class="card-title">Clientes</h5>
+      <div class="d-flex justify-content-between"><span>Activos</span><span class="badge bg-success">{{stats.clients.active}}</span></div>
+      <div class="d-flex justify-content-between mt-2"><span>Inactivos</span><span class="badge bg-secondary">{{stats.clients.inactive}}</span></div>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h5 class="card-title">Delivery</h5>
+      <div class="d-flex justify-content-between"><span>Activos</span><span class="badge bg-success">{{stats.deliveries.active}}</span></div>
+      <div class="d-flex justify-content-between mt-2"><span>Inactivos</span><span class="badge bg-secondary">{{stats.deliveries.inactive}}</span></div>
+    </div></div>
+  </div>
+</div>

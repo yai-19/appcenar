@@ -5,6 +5,7 @@ const connectDB = require('../config/db');
 const { ROLES } = require('../utils/constants');
 const Role = require('../models/Role');
 const User = require('../models/User');
+const Configuration = require('../models/Configuration');
 
 const seed = async () => {
   await connectDB();
@@ -38,6 +39,12 @@ const seed = async () => {
   }
 
   // Aquí luego se agrega la configuración ITBIS (modelo de Luis)
+  await Configuration.findOneAndUpdate(
+    { key: 'ITBIS' },
+    { $setOnInsert: { key: 'ITBIS', value: '18' } },
+    { upsert: true }
+  );
+  console.log('Configuración ITBIS lista');
 
   await mongoose.disconnect();
   console.log('Seed completado');

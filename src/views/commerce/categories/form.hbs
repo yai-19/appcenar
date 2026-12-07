@@ -1,0 +1,23 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="mb-4">{{#if isEdit}}Editar categoría{{else}}Nueva categoría{{/if}}</h3>
+        <form method="POST" action="{{action}}">
+          <div class="mb-3">
+            <label for="name" class="form-label">Nombre</label>
+            <input type="text" id="name" name="name" class="form-control" value="{{#if old.name}}{{old.name}}{{else}}{{category.name}}{{/if}}" required>
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label">Descripción</label>
+            <input type="text" id="description" name="description" class="form-control" value="{{#if old.description}}{{old.description}}{{else}}{{category.description}}{{/if}}" required>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="/commerce/categories" class="btn btn-outline-secondary">Volver</a>
+            <button type="submit" class="btn btn-primary">{{#if isEdit}}Guardar{{else}}Crear{{/if}}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

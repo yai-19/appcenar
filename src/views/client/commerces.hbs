@@ -1,42 +1,74 @@
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h3 class="mb-0">{{type.name}}</h3>
-  <a href="/client/home" class="btn btn-outline-secondary">Volver</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <span class="eyebrow-pill mb-2">Categoría seleccionada</span>
+    <h2 class="page-title mb-0">{{type.name}}</h2>
+  </div>
+  <a href="/client/home" class="btn btn-outline-firmament">
+    <i class="bi bi-arrow-left me-1"></i>Volver al Home
+  </a>
 </div>
 
-<form method="GET" action="/client/commerces" class="row g-2 mb-2">
-  <input type="hidden" name="type" value="{{type.id}}">
-  <div class="col-sm-9 col-md-10">
-    <input type="text" name="search" value="{{search}}" class="form-control" placeholder="Buscar comercio por nombre">
-  </div>
-  <div class="col-sm-3 col-md-2 d-grid"><button class="btn btn-primary">Buscar</button></div>
-</form>
-<p class="text-muted">{{countText}}</p>
+<div class="app-card p-3 mb-3">
+  <form method="GET" action="/client/commerces" class="row g-2 align-items-center">
+    <input type="hidden" name="type" value="{{type.id}}">
+    <div class="col-sm-9 col-md-10">
+      <div class="input-group">
+        <span class="input-group-text bg-white" style="border-color: var(--border-warm);">
+          <i class="bi bi-search text-muted"></i>
+        </span>
+        <input type="text" name="search" value="{{search}}" class="form-control border-start-0"
+          placeholder="Buscar comercio por nombre...">
+      </div>
+    </div>
+    <div class="col-sm-3 col-md-2 d-grid">
+      <button type="submit" class="btn btn-firmament">Buscar</button>
+    </div>
+  </form>
+</div>
 
-<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <p class="mb-0 fw-semibold small" style="color: var(--firmament-muted);">
+    <i class="bi bi-shop me-1"></i>{{countText}}
+  </p>
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
   {{#each items}}
   <div class="col">
-    <div class="card h-100 text-center shadow-sm">
-      <div class="card-body">
-        <a href="/client/commerces/{{id}}/catalog" class="text-decoration-none text-dark">
+    <div class="app-card app-card-interactive h-100 p-4 text-center d-flex flex-column justify-content-between">
+      <a href="/client/commerces/{{id}}/catalog" class="text-decoration-none d-block mb-3">
+        <div class="commerce-logo-box mx-auto mb-3">
           {{#if logo}}
-            <img src="{{logo}}" alt="{{name}}" width="96" height="96" class="rounded mb-2" style="object-fit:cover">
+            <img src="{{logo}}" alt="{{name}}">
           {{else}}
-            <div class="bg-secondary-subtle rounded mx-auto mb-2" style="width:96px;height:96px"></div>
+            <i class="bi bi-shop fs-2 text-muted"></i>
           {{/if}}
-          <h5 class="card-title">{{name}}</h5>
-        </a>
-        <form method="POST" action="/client/favorites/{{id}}{{#if isFavorite}}/delete{{/if}}" class="m-0">
-          <input type="hidden" name="back" value="{{back}}">
-          {{#if isFavorite}}
-            <button class="btn btn-sm btn-warning">★ Quitar de favoritos</button>
-          {{else}}
-            <button class="btn btn-sm btn-outline-warning">☆ Agregar a favoritos</button>
-          {{/if}}
-        </form>
-      </div>
+        </div>
+        <h5 class="fw-bold mb-1" style="color: var(--firmament); font-size: 1.05rem;">{{name}}</h5>
+        <span class="small" style="color: var(--firmament-muted);">Ver catálogo <i class="bi bi-arrow-right-short"></i></span>
+      </a>
+
+      <form method="POST" action="/client/favorites/{{id}}{{#if isFavorite}}/delete{{/if}}" class="m-0">
+        <input type="hidden" name="back" value="{{back}}">
+        {{#if isFavorite}}
+          <button type="submit" class="fav-heart-btn is-favorite w-100">
+            <i class="bi bi-heart-fill me-1 text-danger"></i>En favoritos
+          </button>
+        {{else}}
+          <button type="submit" class="fav-heart-btn not-favorite w-100">
+            <i class="bi bi-heart me-1"></i>Agregar a favoritos
+          </button>
+        {{/if}}
+      </form>
     </div>
   </div>
   {{else}}
-  <div class="col-12"><div class="alert alert-info mb-0">No se encontraron comercios.</div></div>
+  <div class="col-12">
+    <div class="app-card p-5 text-center">
+      <div class="kpi-icon mx-auto mb-3"><i class="bi bi-search"></i></div>
+      <h5 class="fw-bold mb-1">No se encontraron comercios</h5>
+      <p class="text-muted mb-0">Prueba con otro término de búsqueda o vuelve al listado de tipos.</p>
+    </div>
+  </div>
   {{/each}}
 </div>

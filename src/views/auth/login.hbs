@@ -1,24 +1,62 @@
-<div class="row justify-content-center">
-  <div class="col-md-5">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h3 class="mb-3">Iniciar sesión</h3>
-        <form method="POST" action="/auth/login">
-          <div class="mb-3">
-            <label class="form-label">Correo o nombre de usuario</label>
-            <input type="text" name="userNameOrEmail" class="form-control" value="{{old.userNameOrEmail}}" required>
+<div class="auth-wrapper">
+  <div class="row justify-content-center w-100">
+    <div class="col-lg-10 col-xl-9">
+      <div class="auth-card row g-0">
+        <div class="col-md-5 auth-brand-pane">
+          <div class="position-relative" style="z-index:1">
+            <span class="eyebrow-pill-dark mb-3">Plataforma de entregas</span>
+            <div class="auth-brand-title mb-3">AppCenar</div>
+            <p class="mb-0 text-white-50 small lh-base">
+              Conecta comercios locales, repartidores y clientes en una experiencia cálida, ágil y confiable.
+            </p>
           </div>
-          <div class="mb-3">
-            <label class="form-label">Contraseña</label>
-            <input type="password" name="password" class="form-control" required>
+          <div class="auth-accent-card mt-4 position-relative" style="z-index:1">
+            <div class="fw-semibold text-white mb-1"><i class="bi bi-shield-check me-1"></i>Acceso por rol</div>
+            <div class="small text-white-50">
+              Inicia sesión con tu cuenta activa de Cliente, Comercio, Delivery o Administrador.
+            </div>
           </div>
-          <button class="btn btn-primary w-100">Iniciar sesión</button>
-        </form>
-        <hr>
-        <div class="d-grid gap-2">
-          <a href="/auth/register" class="btn btn-outline-secondary btn-sm">Registrarme como cliente o delivery</a>
-          <a href="/auth/register-commerce" class="btn btn-outline-secondary btn-sm">Registrarme como comercio</a>
-          <a href="/auth/forgot-password" class="btn btn-link btn-sm">Restablecer contraseña</a>
+        </div>
+
+        <div class="col-md-7 p-4 p-md-5 bg-white">
+          <div class="mb-4">
+            <span class="eyebrow-pill mb-2">Bienvenido</span>
+            <h2 class="page-title mb-1">Iniciar sesión</h2>
+            <p class="page-subtitle">Ingresa tus credenciales para continuar.</p>
+          </div>
+
+          <form method="POST" action="/auth/login">
+            <div class="mb-3">
+              <label for="login-user" class="form-label">Correo o nombre de usuario</label>
+              <input type="text" id="login-user" name="userNameOrEmail" class="form-control"
+                placeholder="usuario o correo@ejemplo.com" value="{{old.userNameOrEmail}}" required>
+            </div>
+            <div class="mb-3">
+              <label for="login-password" class="form-label">Contraseña</label>
+              <input type="password" id="login-password" name="password" class="form-control"
+                placeholder="••••••••" required>
+            </div>
+            <div class="d-flex justify-content-end mb-3">
+              <a href="/auth/forgot-password" class="small fw-semibold text-decoration-none" style="color: var(--firmament);">
+                Restablecer contraseña
+              </a>
+            </div>
+            <button type="submit" class="btn btn-firmament w-100 py-2">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión
+            </button>
+          </form>
+
+          <hr class="my-4" style="border-color: var(--border-warm);">
+
+          <p class="small text-muted text-center mb-2">¿Aún no tienes una cuenta?</p>
+          <div class="d-grid gap-2">
+            <a href="/auth/register" class="btn btn-autumn btn-sm py-2">
+              <i class="bi bi-person-plus me-1"></i>Registrarse como cliente o delivery
+            </a>
+            <a href="/auth/register-commerce" class="btn btn-outline-firmament btn-sm py-2">
+              <i class="bi bi-shop me-1"></i>Registrarse como comercio
+            </a>
+          </div>
         </div>
       </div>
     </div>

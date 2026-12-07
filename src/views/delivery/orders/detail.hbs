@@ -1,38 +1,68 @@
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h3 class="mb-0">Detalle del pedido</h3>
-  <a href="/delivery/home" class="btn btn-outline-secondary">Volver</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <span class="eyebrow-pill mb-2">Entrega asignada</span>
+    <h2 class="page-title mb-0">Detalle del pedido</h2>
+  </div>
+  <a href="/delivery/home" class="btn btn-outline-firmament">
+    <i class="bi bi-arrow-left me-1"></i>Volver al Home
+  </a>
 </div>
 
-<div class="card shadow-sm">
-  <div class="card-header d-flex align-items-center gap-3">
-    {{#if order.logo}}<img src="{{order.logo}}" alt="{{order.commerceName}}" width="48" height="48" class="rounded" style="object-fit:cover">{{/if}}
-    <div class="flex-grow-1">
-      <div class="fw-semibold">{{order.commerceName}}</div>
-      <small class="text-muted">{{formatDate order.createdAt}}</small>
-    </div>
-    <span class="badge {{order.status.badge}}">{{order.status.label}}</span>
-  </div>
-  <div class="card-body">
-    {{#if canComplete}}
-    <form method="POST" action="/delivery/orders/{{order.id}}/complete" class="mb-3">
-      <button type="submit" class="btn btn-success w-100">Completar pedido</button>
-    </form>
-    {{/if}}
-    {{#each order.items}}
-    <div class="d-flex align-items-center gap-3 mb-3">
-      {{#if image}}<img src="{{image}}" alt="{{name}}" width="56" height="56" class="rounded" style="object-fit:cover">{{/if}}
-      <div class="flex-grow-1">
-        <div>{{name}}</div>
-        <small class="text-muted">{{quantity}} x {{formatMoney price}}</small>
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="app-card overflow-hidden">
+      <div class="card-header-warm d-flex flex-wrap align-items-center gap-3">
+        {{#if order.logo}}
+          <img src="{{order.logo}}" alt="{{order.commerceName}}" width="52" height="52" class="rounded-3 border bg-white" style="object-fit:cover;">
+        {{/if}}
+        <div class="flex-grow-1">
+          <h4 class="font-editorial mb-0">{{order.commerceName}}</h4>
+          <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>{{formatDate order.createdAt}}</small>
+        </div>
+        <span class="badge {{order.status.badge}} fs-6 px-3 py-2">{{order.status.label}}</span>
       </div>
-      <div class="fw-semibold">{{formatMoney lineTotal}}</div>
+
+      <div class="p-4">
+        {{#if canComplete}}
+        <form method="POST" action="/delivery/orders/{{order.id}}/complete" class="mb-4">
+          <button type="submit" class="btn btn-firmament w-100 py-2">
+            <i class="bi bi-check2-circle me-1"></i>Completar pedido
+          </button>
+        </form>
+        {{/if}}
+
+        <h6 class="text-uppercase small fw-bold text-muted mb-3">El pedido</h6>
+        {{#each order.items}}
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+          {{#if image}}
+            <img src="{{image}}" alt="{{name}}" width="58" height="58" class="rounded-3 border" style="object-fit:cover;">
+          {{/if}}
+          <div class="flex-grow-1">
+            <div class="fw-semibold" style="color: var(--firmament);">{{name}}</div>
+            <small class="text-muted">{{quantity}} x {{formatMoney price}}</small>
+          </div>
+          <div class="fw-bold" style="color: var(--firmament);">{{formatMoney lineTotal}}</div>
+        </div>
+        {{/each}}
+
+        {{#if order.address}}
+        <div class="mt-4 p-3 rounded-3" style="background-color: var(--autumn); border: 1px solid var(--autumn-hover);">
+          <div class="small fw-bold mb-1" style="color: var(--firmament);">
+            <i class="bi bi-geo-alt-fill me-1"></i>Dirección de entrega
+          </div>
+          <div class="small" style="color: var(--firmament);">
+            <strong>{{order.address.label}}</strong> — {{order.address.street}}, {{order.address.sector}}, {{order.address.city}}.
+            {{#if order.address.reference}}Ref: {{order.address.reference}}{{/if}}
+          </div>
+        </div>
+        {{/if}}
+
+        <div class="d-flex justify-content-between fw-bold fs-5 mt-4 pt-3 border-top"
+          style="border-color: var(--border-warm) !important;">
+          <span>Total</span>
+          <span>{{formatMoney order.total}}</span>
+        </div>
+      </div>
     </div>
-    {{/each}}
-    {{#if order.address}}
-    <hr>
-    <div><strong>Dirección de entrega:</strong> {{order.address.label}} — {{order.address.street}}, {{order.address.sector}}, {{order.address.city}}. Ref: {{order.address.reference}}</div>
-    {{/if}}
-    <hr>
-    <div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span>{{formatMoney order.total}}</span></div>
   </div>
 </div>

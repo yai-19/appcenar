@@ -1,20 +1,35 @@
-<div class="d-flex justify-content-between align-items-center mb-4">
-  <h3 class="mb-0">Categorías</h3>
-  <a href="/commerce/categories/new" class="btn btn-primary">Nueva categoría</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <span class="eyebrow-pill mb-2">Catálogo</span>
+    <h2 class="page-title mb-0">Mantenimiento de categorías</h2>
+  </div>
+  <a href="/commerce/categories/new" class="btn btn-firmament">
+    <i class="bi bi-plus-lg me-1"></i>Nueva categoría
+  </a>
 </div>
 
 <div class="row g-3">
   {{#each categories}}
   <div class="col-md-6 col-lg-4">
-    <div class="card shadow-sm h-100">
-      <div class="card-body">
-        <h5 class="card-title">{{name}}</h5>
-        <p class="text-muted mb-2">{{description}}</p>
-        <p class="mb-3"><span class="badge bg-secondary">{{productsCount}} producto(s)</span></p>
-        <div class="d-flex gap-2">
-          <a href="/commerce/categories/{{id}}/edit" class="btn btn-sm btn-outline-secondary">Editar</a>
-          <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#delete-{{id}}">Eliminar</button>
+    <div class="app-card h-100 p-4 d-flex flex-column justify-content-between">
+      <div>
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <h5 class="fw-bold mb-0" style="color: var(--firmament);">{{name}}</h5>
+          <span class="badge rounded-pill" style="background: var(--autumn); color: var(--firmament);">
+            {{productsCount}} producto(s)
+          </span>
         </div>
+        <p class="small text-muted mb-3">{{description}}</p>
+      </div>
+
+      <div class="d-flex gap-2 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+        <a href="/commerce/categories/{{id}}/edit" class="btn btn-sm btn-outline-firmament flex-grow-1">
+          <i class="bi bi-pencil me-1"></i>Editar
+        </a>
+        <button type="button" class="btn btn-sm btn-outline-danger flex-grow-1"
+          data-bs-toggle="modal" data-bs-target="#delete-{{id}}">
+          <i class="bi bi-trash me-1"></i>Eliminar
+        </button>
       </div>
     </div>
   </div>
@@ -23,15 +38,15 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Eliminar categoría</h5>
+          <h5 class="modal-title fw-bold">Eliminar categoría</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
-          <p>¿Está seguro que desea eliminar esta categoría?</p>
-          <strong>{{name}}</strong>
+          <p class="mb-2">¿Está seguro que desea eliminar esta categoría?</p>
+          <span class="badge bg-light text-dark border">{{name}}</span>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-outline-firmament" data-bs-dismiss="modal">Cancelar</button>
           <form method="POST" action="/commerce/categories/{{id}}/delete" class="m-0">
             <button type="submit" class="btn btn-danger">Aceptar</button>
           </form>
@@ -41,11 +56,12 @@
   </div>
   {{else}}
   <div class="col-12">
-    <div class="card shadow-sm"><div class="card-body text-center py-5">
-      <h5>No tienes categorías creadas</h5>
-      <p class="text-muted">Crea una categoría para poder agregar productos.</p>
-      <a href="/commerce/categories/new" class="btn btn-primary">Crear categoría</a>
-    </div></div>
+    <div class="app-card p-5 text-center">
+      <div class="kpi-icon mx-auto mb-3"><i class="bi bi-tags"></i></div>
+      <h5 class="fw-bold mb-1">No tienes categorías creadas</h5>
+      <p class="text-muted mb-3">Crea una categoría para organizar los productos de tu comercio.</p>
+      <a href="/commerce/categories/new" class="btn btn-firmament">Crear categoría</a>
+    </div>
   </div>
   {{/each}}
 </div>

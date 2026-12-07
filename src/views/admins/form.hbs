@@ -1,47 +1,55 @@
 <div class="row justify-content-center">
-  <div class="col-md-7">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h3 class="mb-3">{{#if isEdit}}Editar administrador{{else}}Crear administrador{{/if}}</h3>
+  <div class="col-md-9 col-lg-7">
+    <div class="app-card overflow-hidden">
+      <div class="card-header-warm d-flex justify-content-between align-items-center">
+        <div>
+          <span class="eyebrow-pill mb-1">Administradores</span>
+          <h2 class="page-title mb-0">{{#if isEdit}}Editar administrador{{else}}Crear administrador{{/if}}</h2>
+        </div>
+        <a href="/admin/admins" class="btn btn-outline-firmament btn-sm">
+          <i class="bi bi-arrow-left me-1"></i>Volver al listado
+        </a>
+      </div>
+
+      <div class="p-4 p-md-5">
         <form method="POST" action="{{action}}">
-          <div class="row">
-            <div class="col-md-6 mb-3">
+          <div class="row g-3">
+            <div class="col-md-6">
               <label class="form-label">Nombre</label>
               <input type="text" name="firstName" class="form-control" value="{{values.firstName}}" required>
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6">
               <label class="form-label">Apellido</label>
               <input type="text" name="lastName" class="form-control" value="{{values.lastName}}" required>
             </div>
-          </div>
-          <div class="row">
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6">
               <label class="form-label">Cédula</label>
               <input type="text" name="cedula" class="form-control" value="{{values.cedula}}" required>
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6">
               <label class="form-label">Correo</label>
               <input type="email" name="email" class="form-control" value="{{values.email}}" required>
             </div>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Usuario</label>
-            <input type="text" name="userName" class="form-control" value="{{values.userName}}" required>
-          </div>
-          <div class="row">
-            <div class="col-md-6 mb-3">
+            <div class="col-12">
+              <label class="form-label">Usuario</label>
+              <input type="text" name="userName" class="form-control" value="{{values.userName}}" required>
+            </div>
+            <div class="col-md-6">
               <label class="form-label">Contraseña</label>
               <input type="password" name="password" class="form-control" {{#unless isEdit}}required{{/unless}}>
               {{#if isEdit}}<div class="form-text">Déjala en blanco para no cambiarla.</div>{{/if}}
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6">
               <label class="form-label">Confirmar contraseña</label>
               <input type="password" name="confirmPassword" class="form-control" {{#unless isEdit}}required{{/unless}}>
             </div>
           </div>
-          <div class="d-flex justify-content-between">
-            <a href="/admin/admins" class="btn btn-outline-secondary">Volver al listado</a>
-            <button class="btn btn-primary">{{#if isEdit}}Guardar{{else}}Crear administrador{{/if}}</button>
+
+          <div class="d-flex justify-content-between gap-2 mt-4 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+            <a href="/admin/admins" class="btn btn-outline-firmament">Volver al listado</a>
+            <button type="submit" class="btn btn-firmament">
+              <i class="bi bi-check2 me-1"></i>{{#if isEdit}}Guardar{{else}}Crear administrador{{/if}}
+            </button>
           </div>
         </form>
       </div>

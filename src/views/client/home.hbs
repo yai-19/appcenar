@@ -1,20 +1,47 @@
-<div class="mb-4">
-  <h3 class="mb-1">Hola, {{sessionUser.firstName}}</h3>
-  <p class="text-muted mb-0">¿Qué quieres pedir hoy? Elige un tipo de comercio.</p>
+<div class="hero-autumn mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <span class="eyebrow-pill mb-2"><i class="bi bi-stars"></i>Explora comercios</span>
+      <h2 class="page-title mb-1">Hola, {{sessionUser.firstName}}</h2>
+      <p class="mb-0" style="color: var(--firmament); opacity: 0.85;">
+        ¿Qué vas a pedir hoy? Selecciona una categoría de comercio para empezar.
+      </p>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="/client/orders" class="btn btn-firmament btn-sm">
+        <i class="bi bi-bag-check me-1"></i>Mis pedidos
+      </a>
+      <a href="/client/favorites" class="btn btn-outline-firmament btn-sm bg-white bg-opacity-75">
+        <i class="bi bi-heart me-1"></i>Favoritos
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="fs-4 mb-0">Tipos de comercios</h3>
 </div>
 
 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
   {{#each types}}
   <div class="col">
-    <a href="/client/commerces?type={{_id}}" class="card h-100 text-center text-decoration-none text-dark shadow-sm">
-      <div class="card-body">
-        <img src="{{icon}}" alt="{{name}}" width="72" height="72" class="rounded mb-2" style="object-fit:cover">
-        <h5 class="card-title mb-1">{{name}}</h5>
-        {{#if description}}<p class="small text-muted mb-0">{{description}}</p>{{/if}}
+    <a href="/client/commerces?type={{_id}}" class="app-card app-card-interactive d-block h-100 text-center text-decoration-none p-4">
+      <div class="type-icon-box">
+        <img src="{{icon}}" alt="{{name}}">
       </div>
+      <h5 class="fw-bold mb-1" style="color: var(--firmament); font-size: 1.05rem;">{{name}}</h5>
+      {{#if description}}
+        <p class="small mb-0" style="color: var(--firmament-muted);">{{description}}</p>
+      {{/if}}
     </a>
   </div>
   {{else}}
-  <div class="col-12"><div class="alert alert-info mb-0">Todavía no hay tipos de comercio disponibles.</div></div>
+  <div class="col-12">
+    <div class="app-card p-5 text-center">
+      <div class="kpi-icon mx-auto mb-3"><i class="bi bi-shop"></i></div>
+      <h5 class="fw-bold mb-1">Todavía no hay tipos de comercio disponibles</h5>
+      <p class="text-muted mb-0">Vuelve más tarde para descubrir comercios en tu zona.</p>
+    </div>
+  </div>
   {{/each}}
 </div>

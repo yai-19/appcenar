@@ -1,2 +1,14 @@
-{{#each errorMessages}}<div class="alert alert-danger">{{this}}</div>{{/each}}
-{{#each successMessages}}<div class="alert alert-success">{{this}}</div>{{/each}}
+{{#each errorMessages}}
+<div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 shadow-sm" role="alert">
+  <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+  <div class="flex-grow-1">{{this}}</div>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+</div>
+{{/each}}
+{{#each successMessages}}
+<div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 shadow-sm" role="alert">
+  <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+  <div class="flex-grow-1">{{this}}</div>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+</div>
+{{/each}}

@@ -1,142 +1,64 @@
-<div class="d-flex justify-content-between align-items-center mb-4">
-  <h3 class="mb-0">Mis direcciones</h3>
-
-  <a href="/client/addresses/new" class="btn btn-primary">
-    Nueva dirección
-  </a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <span class="eyebrow-pill mb-2">Entregas</span>
+    <h2 class="page-title mb-0">Mis direcciones</h2>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/client/home" class="btn btn-outline-firmament">
+      <i class="bi bi-arrow-left me-1"></i>Volver al inicio
+    </a>
+    <a href="/client/addresses/new" class="btn btn-firmament">
+      <i class="bi bi-plus-lg me-1"></i>Nueva dirección
+    </a>
+  </div>
 </div>
 
 <div class="row g-3">
-
   {{#each addresses}}
-
-    <div class="col-md-6 col-lg-4">
-
-      <div class="card shadow-sm h-100">
-
-        <div class="card-body">
-
-          <h5 class="card-title">{{label}}</h5>
-
-          <p class="mb-1">
-            <strong>Calle:</strong> {{street}}
-          </p>
-
-          <p class="mb-1">
-            <strong>Sector:</strong> {{sector}}
-          </p>
-
-          <p class="mb-1">
-            <strong>Ciudad:</strong> {{city}}
-          </p>
-
-          <p class="mb-3">
-            <strong>Referencia:</strong> {{reference}}
-          </p>
-
-          <div class="d-flex gap-2">
-
-            <a href="/client/addresses/{{_id}}/edit"
-               class="btn btn-sm btn-outline-secondary">
-              Editar
-            </a>
-
-            <button type="button"
-                    class="btn btn-sm btn-outline-danger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#delete-{{_id}}">
-              Eliminar
-            </button>
-
-          </div>
-
-        </div>
-
+  <div class="col-md-6 col-lg-4">
+    <div class="app-card h-100 p-4 d-flex flex-column justify-content-between">
+      <div>
+        <h5 class="fw-bold mb-2" style="color: var(--firmament);">{{label}}</h5>
+        <p class="mb-1 small"><strong>Calle:</strong> {{street}}</p>
+        <p class="mb-1 small"><strong>Sector:</strong> {{sector}}</p>
+        <p class="mb-1 small"><strong>Ciudad:</strong> {{city}}</p>
+        <p class="mb-3 small"><strong>Referencia:</strong> {{reference}}</p>
       </div>
-
-    </div>
-
-    {{!-- Modal de confirmación --}}
-
-    <div class="modal fade"
-         id="delete-{{_id}}"
-         tabindex="-1"
-         aria-hidden="true">
-
-      <div class="modal-dialog modal-dialog-centered">
-
-        <div class="modal-content">
-
-          <div class="modal-header">
-
-            <h5 class="modal-title">Eliminar dirección</h5>
-
-            <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="modal"
-                    aria-label="Cerrar">
-            </button>
-
-          </div>
-
-          <div class="modal-body">
-            <p>¿Está seguro que desea eliminar esta dirección?</p>
-            <strong>{{label}}</strong>
-          </div>
-
-          <div class="modal-footer">
-
-            <button type="button"
-                    class="btn btn-secondary"
-                    data-bs-dismiss="modal">
-              Cancelar
-            </button>
-
-            <form method="POST"
-                  action="/client/addresses/{{_id}}/delete">
-
-              <button type="submit" class="btn btn-danger">
-                Aceptar
-              </button>
-
-            </form>
-
-          </div>
-
-        </div>
-
+      <div class="d-flex gap-2 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+        <a href="/client/addresses/{{_id}}/edit" class="btn btn-sm btn-outline-firmament flex-grow-1">Editar</a>
+        <button type="button" class="btn btn-sm btn-outline-danger flex-grow-1"
+          data-bs-toggle="modal" data-bs-target="#delete-{{_id}}">Eliminar</button>
       </div>
-
     </div>
+  </div>
 
+  <div class="modal fade" id="delete-{{_id}}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Eliminar dirección</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">¿Está seguro que desea eliminar esta dirección?</p>
+          <span class="badge bg-light text-dark border">{{label}}</span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-firmament" data-bs-dismiss="modal">Cancelar</button>
+          <form method="POST" action="/client/addresses/{{_id}}/delete" class="m-0">
+            <button type="submit" class="btn btn-danger">Aceptar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
   {{else}}
-
-    <div class="col-12">
-
-      <div class="card shadow-sm">
-
-        <div class="card-body text-center py-5">
-
-          <h5>No tienes direcciones registradas</h5>
-
-          <p class="text-muted">
-            Agrega una dirección para poder realizar tus pedidos.
-          </p>
-
-          <a href="/client/addresses/new" class="btn btn-primary">
-            Agregar dirección
-          </a>
-
-        </div>
-
-      </div>
-
+  <div class="col-12">
+    <div class="app-card p-5 text-center">
+      <h5 class="fw-bold mb-1">No tienes direcciones registradas</h5>
+      <p class="text-muted mb-3">Agrega una dirección para poder realizar tus pedidos.</p>
+      <a href="/client/addresses/new" class="btn btn-firmament">Agregar dirección</a>
     </div>
-
+  </div>
   {{/each}}
-
 </div>
-
-<a href="/client/home" class="btn btn-outline-secondary mt-4">
-  Volver al inicio
-</a>

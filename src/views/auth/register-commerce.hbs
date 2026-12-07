@@ -1,70 +1,93 @@
-<div class="row justify-content-center">
-  <div class="col-md-7">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h3 class="mb-3">Registrar comercio</h3>
-        {{#unless types.length}}
-          <div class="alert alert-warning">Todavía no hay tipos de comercio. Un administrador debe crearlos antes de registrar un comercio.</div>
-        {{/unless}}
-        <form method="POST" action="/auth/register-commerce" enctype="multipart/form-data">
-          <div class="mb-3">
-            <label class="form-label">Nombre del comercio</label>
-            <input type="text" name="name" class="form-control" value="{{old.name}}" required>
+<div class="auth-wrapper">
+  <div class="row justify-content-center w-100">
+    <div class="col-lg-9 col-xl-8">
+      <div class="app-card overflow-hidden">
+        <div class="card-header-firmament d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-3">
+          <div>
+            <span class="font-editorial-italic fs-4">AppCenar</span>
+            <span class="ms-2 small text-white-50">· Afiliación de comercio</span>
           </div>
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Teléfono</label>
-              <input type="text" name="phone" class="form-control" value="{{old.phone}}" required>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Correo</label>
-              <input type="email" name="email" class="form-control" value="{{old.email}}" required>
-            </div>
+          <a href="/auth/login" class="btn btn-logout btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Volver al login
+          </a>
+        </div>
+
+        <div class="p-4 p-md-5">
+          <div class="mb-4">
+            <span class="eyebrow-pill mb-2">Comercios</span>
+            <h2 class="page-title mb-1">Registrar comercio</h2>
+            <p class="page-subtitle">Completa los datos de tu establecimiento para recibir pedidos.</p>
           </div>
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Nombre de usuario</label>
-              <input type="text" name="userName" class="form-control" value="{{old.userName}}" required>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Tipo de comercio</label>
-              <select name="commerceType" class="form-select" required>
-                <option value="">Selecciona un tipo</option>
-                {{#each types}}
-                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
-                {{/each}}
-              </select>
-            </div>
+
+          {{#unless types.length}}
+          <div class="alert alert-warning d-flex align-items-center gap-2">
+            <i class="bi bi-exclamation-circle-fill"></i>
+            <span>Todavía no hay tipos de comercio. Un administrador debe crearlos antes de registrar un comercio.</span>
           </div>
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Hora de apertura</label>
-              <input type="time" name="openingTime" class="form-control" value="{{old.openingTime}}" required>
+          {{/unless}}
+
+          <form method="POST" action="/auth/register-commerce" enctype="multipart/form-data">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Nombre del comercio</label>
+                <input type="text" name="name" class="form-control" value="{{old.name}}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Teléfono</label>
+                <input type="text" name="phone" class="form-control" value="{{old.phone}}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Correo</label>
+                <input type="email" name="email" class="form-control" value="{{old.email}}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Nombre de usuario</label>
+                <input type="text" name="userName" class="form-control" value="{{old.userName}}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Tipo de comercio</label>
+                <select name="commerceType" class="form-select" required>
+                  <option value="">Selecciona un tipo</option>
+                  {{#each types}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                  {{/each}}
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Hora de apertura</label>
+                <input type="time" name="openingTime" class="form-control" value="{{old.openingTime}}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Hora de cierre</label>
+                <input type="time" name="closingTime" class="form-control" value="{{old.closingTime}}" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Logo del comercio</label>
+                <div class="d-flex align-items-center gap-3">
+                  <img id="preview-register-logo" src="" alt="Vista previa del logo" class="logo-preview d-none" style="width:68px;height:68px">
+                  <input type="file" name="logo" class="form-control" accept="image/*"
+                    data-preview-target="preview-register-logo" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Confirmar contraseña</label>
+                <input type="password" name="confirmPassword" class="form-control" required>
+              </div>
             </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Hora de cierre</label>
-              <input type="time" name="closingTime" class="form-control" value="{{old.closingTime}}" required>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4 pt-3 border-top"
+              style="border-color: var(--border-subtle) !important;">
+              <a href="/auth/login" class="btn btn-outline-firmament">Volver al login</a>
+              <button type="submit" class="btn btn-firmament" {{#unless types.length}}disabled{{/unless}}>
+                <i class="bi bi-shop-window me-1"></i>Registrar comercio
+              </button>
             </div>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Logo del comercio</label>
-            <input type="file" name="logo" class="form-control" accept="image/*" required>
-          </div>
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Contraseña</label>
-              <input type="password" name="password" class="form-control" required>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Confirmar contraseña</label>
-              <input type="password" name="confirmPassword" class="form-control" required>
-            </div>
-          </div>
-          <div class="d-flex justify-content-between">
-            <a href="/auth/login" class="btn btn-outline-secondary">Volver al login</a>
-            <button class="btn btn-primary" {{#unless types.length}}disabled{{/unless}}>Registrar comercio</button>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   </div>

@@ -1,0 +1,51 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="mb-0">Categorías</h3>
+  <a href="/commerce/categories/new" class="btn btn-primary">Nueva categoría</a>
+</div>
+
+<div class="row g-3">
+  {{#each categories}}
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{name}}</h5>
+        <p class="text-muted mb-2">{{description}}</p>
+        <p class="mb-3"><span class="badge bg-secondary">{{productsCount}} producto(s)</span></p>
+        <div class="d-flex gap-2">
+          <a href="/commerce/categories/{{id}}/edit" class="btn btn-sm btn-outline-secondary">Editar</a>
+          <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#delete-{{id}}">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="delete-{{id}}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Eliminar categoría</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p>¿Está seguro que desea eliminar esta categoría?</p>
+          <strong>{{name}}</strong>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <form method="POST" action="/commerce/categories/{{id}}/delete" class="m-0">
+            <button type="submit" class="btn btn-danger">Aceptar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{else}}
+  <div class="col-12">
+    <div class="card shadow-sm"><div class="card-body text-center py-5">
+      <h5>No tienes categorías creadas</h5>
+      <p class="text-muted">Crea una categoría para poder agregar productos.</p>
+      <a href="/commerce/categories/new" class="btn btn-primary">Crear categoría</a>
+    </div></div>
+  </div>
+  {{/each}}
+</div>

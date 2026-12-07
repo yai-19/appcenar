@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="mb-0">Productos</h3>
+  <a href="/commerce/products/new" class="btn btn-primary">Nuevo producto</a>
+</div>
+
+<div class="row g-3">
+  {{#each products}}
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      {{#if image}}<img src="{{image}}" alt="{{name}}" class="card-img-top" style="height:180px;object-fit:cover">{{/if}}
+      <div class="card-body">
+        <h5 class="card-title">{{name}}</h5>
+        <p class="text-muted mb-2">{{description}}</p>
+        <p class="mb-1"><span class="badge bg-secondary">{{categoryName}}</span></p>
+        <p class="fw-bold mb-3">{{formatMoney price}}</p>
+        <div class="d-flex gap-2">
+          <a href="/commerce/products/{{id}}/edit" class="btn btn-sm btn-outline-secondary">Editar</a>
+          <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#delete-{{id}}">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="delete-{{id}}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Eliminar producto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p>¿Está seguro que desea eliminar este producto?</p>
+          <strong>{{name}}</strong>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <form method="POST" action="/commerce/products/{{id}}/delete" class="m-0">
+            <button type="submit" class="btn btn-danger">Aceptar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{else}}
+  <div class="col-12">
+    <div class="card shadow-sm"><div class="card-body text-center py-5">
+      <h5>No tienes productos creados</h5>
+      <p class="text-muted">Agrega productos para que los clientes puedan pedirlos.</p>
+      <a href="/commerce/products/new" class="btn btn-primary">Crear producto</a>
+    </div></div>
+  </div>
+  {{/each}}
+</div>

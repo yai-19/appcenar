@@ -107,5 +107,5 @@ exports.confirm = async (req, res) => {
 
   delete req.session.cart;
   req.flash('success', 'Tu pedido fue creado correctamente');
-  res.redirect('/client/orders');
+  res.redirect('/client/home');
 };

@@ -36,12 +36,11 @@
             </div>
             <div class="col-md-6">
               <label class="form-label">Contraseña</label>
-              <input type="password" name="password" class="form-control" {{#unless isEdit}}required{{/unless}}>
-              {{#if isEdit}}<div class="form-text">Déjala en blanco para no cambiarla.</div>{{/if}}
+              <input type="password" name="password" class="form-control" required>
             </div>
             <div class="col-md-6">
               <label class="form-label">Confirmar contraseña</label>
-              <input type="password" name="confirmPassword" class="form-control" {{#unless isEdit}}required{{/unless}}>
+              <input type="password" name="confirmPassword" class="form-control" required>
             </div>
           </div>
 

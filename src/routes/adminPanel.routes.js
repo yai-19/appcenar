@@ -2,7 +2,7 @@ const router = require('express').Router();
 const isAuth = require('../middlewares/isAuth');
 const hasRole = require('../middlewares/hasRole');
 const validateBack = require('../middlewares/validateBack');
-const { configRules } = require('../validators/luis.validator');
+const { configRules } = require('../validators/orderConfig.validator');
 const dashboard = require('../controllers/adminDashboard.controller');
 const configuration = require('../controllers/configuration.controller');
 

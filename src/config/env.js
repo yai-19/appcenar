@@ -19,6 +19,8 @@ module.exports = {
     pass: process.env.SMTP_PASS,
     from: process.env.MAIL_FROM || process.env.SMTP_USER,
   },
+  // Resend (API HTTP). Si está definida, tiene prioridad sobre SMTP
+  resendApiKey: process.env.RESEND_API_KEY,
   admin: {
     userName: process.env.ADMIN_USERNAME || 'admin',
     email: process.env.ADMIN_EMAIL || 'admin@appcenar.com',

@@ -2,9 +2,35 @@ const nodemailer = require('nodemailer');
 const { smtp, resendApiKey } = require('../config/env');
 
 let transporter;
+
+// Transporte de Nodemailer que entrega el correo por la API HTTP de Resend.
+// Railway (plan Hobby) bloquea los puertos SMTP salientes, por eso no se usa SMTP en producción.
+// Con el remitente de prueba onboarding@resend.dev, Resend solo entrega al correo dueño de la cuenta.
+const resendTransport = {
+  name: 'resend',
+  version: '1.0.0',
+  send(mail, callback) {
+    const { from, to, subject, html } = mail.data;
+    fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${resendApiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to, subject, html }),
+    })
+      .then(async (res) => {
+        const body = await res.text();
+        if (!res.ok) throw new Error(`Resend respondió ${res.status}: ${body}`);
+        callback(null, { messageId: JSON.parse(body).id, envelope: mail.message.getEnvelope() });
+      })
+      .catch(callback);
+  },
+};
+
+// Prioridad: Resend -> SMTP -> ninguno (el correo se imprime en consola, útil en desarrollo).
 function getTransporter() {
-  if (!smtp.host) return null;
-  if (!transporter) {
+  if (transporter) return transporter;
+  if (resendApiKey) {
+    transporter = nodemailer.createTransport(resendTransport);
+  } else if (smtp.host) {
     transporter = nodemailer.createTransport({
       host: smtp.host,
       port: smtp.port,
@@ -12,29 +38,16 @@ function getTransporter() {
       auth: smtp.user ? { user: smtp.user, pass: smtp.pass } : undefined,
     });
   }
-  return transporter;
+  return transporter || null;
 }
 
-// Envío por la API HTTP de Resend (Railway Hobby bloquea los puertos SMTP salientes).
-// Con el remitente de prueba onboarding@resend.dev, Resend solo entrega al correo dueño de la cuenta.
-async function sendWithResend({ to, subject, html }) {
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${resendApiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: smtp.from || 'AppCenar <onboarding@resend.dev>', to, subject, html }),
-  });
-  if (!res.ok) throw new Error(`Resend respondió ${res.status}: ${await res.text()}`);
-}
-
-// Prioridad: Resend -> SMTP -> consola (sin configuración, útil en desarrollo).
 async function sendMail({ to, subject, html }) {
-  if (resendApiKey) return sendWithResend({ to, subject, html });
   const t = getTransporter();
   if (!t) {
     console.log(`\n[MAIL simulado]\nPara: ${to}\nAsunto: ${subject}\n${html}\n`);
     return;
   }
-  await t.sendMail({ from: smtp.from, to, subject, html });
+  await t.sendMail({ from: smtp.from || 'AppCenar <onboarding@resend.dev>', to, subject, html });
 }
 
 const sendActivationEmail = (to, name, link) =>

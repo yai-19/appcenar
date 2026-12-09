@@ -1,0 +1,57 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <span class="eyebrow-pill mb-2">Administración</span>
+    <h2 class="page-title mb-0">{{title}}</h2>
+  </div>
+  <a href="/admin/home" class="btn btn-outline-firmament">
+    <i class="bi bi-arrow-left me-1"></i>Volver al Dashboard
+  </a>
+</div>
+
+<div class="app-card overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-app align-middle">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>{{countLabel}}</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Estado</th>
+          <th class="text-end">Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each items}}
+        <tr>
+          <td class="fw-semibold">{{firstName}}</td>
+          <td>{{lastName}}</td>
+          <td><span class="badge rounded-pill" style="background:var(--autumn);color:var(--firmament);">{{count}}</span></td>
+          <td>{{phone}}</td>
+          <td>{{email}}</td>
+          <td>
+            {{#if isActive}}
+              <span class="badge badge-active rounded-pill px-3">Activo</span>
+            {{else}}
+              <span class="badge badge-inactive rounded-pill px-3">Inactivo</span>
+            {{/if}}
+          </td>
+          <td class="text-end">
+            <form method="POST" action="/admin/{{../base}}/{{id}}/status" class="m-0">
+              <input type="hidden" name="isActive" value="{{#if isActive}}false{{else}}true{{/if}}">
+              {{#if isActive}}
+                <button type="submit" class="btn btn-sm btn-outline-danger">Inactivar</button>
+              {{else}}
+                <button type="submit" class="btn btn-sm btn-outline-success">Activar</button>
+              {{/if}}
+            </form>
+          </td>
+        </tr>
+        {{else}}
+        <tr><td colspan="7" class="text-center text-muted py-5">No hay registros</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

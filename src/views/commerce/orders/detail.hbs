@@ -1,0 +1,61 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <span class="eyebrow-pill mb-2">Gestión de pedido</span>
+    <h2 class="page-title mb-0">Detalle del pedido</h2>
+  </div>
+  <a href="/commerce/home" class="btn btn-outline-firmament">
+    <i class="bi bi-arrow-left me-1"></i>Volver al Home
+  </a>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="app-card overflow-hidden">
+      <div class="card-header-warm d-flex flex-wrap align-items-center gap-3">
+        {{#if order.logo}}
+          <img src="{{order.logo}}" alt="{{order.commerceName}}" width="52" height="52" class="rounded-3 border bg-white" style="object-fit:cover;">
+        {{/if}}
+        <div class="flex-grow-1">
+          <h4 class="font-editorial mb-0">{{order.commerceName}}</h4>
+          <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>{{formatDate order.createdAt}}</small>
+        </div>
+        <span class="badge {{order.status.badge}} fs-6 px-3 py-2">{{order.status.label}}</span>
+      </div>
+
+      <div class="p-4">
+        <h6 class="text-uppercase small fw-bold text-muted mb-3">Productos solicitados</h6>
+        {{#each order.items}}
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+          {{#if image}}
+            <img src="{{image}}" alt="{{name}}" width="58" height="58" class="rounded-3 border" style="object-fit:cover;">
+          {{/if}}
+          <div class="flex-grow-1">
+            <div class="fw-semibold" style="color: var(--firmament);">{{name}}</div>
+            <small class="text-muted">{{quantity}} x {{formatMoney price}}</small>
+          </div>
+          <div class="fw-bold" style="color: var(--firmament);">{{formatMoney lineTotal}}</div>
+        </div>
+        {{/each}}
+
+        <div class="mt-4">
+          <div class="d-flex justify-content-between text-muted mb-1"><span>Subtotal</span><span>{{formatMoney order.subtotal}}</span></div>
+          <div class="d-flex justify-content-between text-muted mb-2"><span>ITBIS ({{order.itbis}}%)</span><span>{{formatMoney order.itbisAmount}}</span></div>
+          <div class="d-flex justify-content-between fw-bold fs-5 pt-2 border-top" style="border-color: var(--border-warm) !important;">
+            <span>Total</span>
+            <span>{{formatMoney order.total}}</span>
+          </div>
+        </div>
+      </div>
+
+      {{#if canAssign}}
+      <div class="p-4 pt-0">
+        <form method="POST" action="/commerce/orders/{{order.id}}/assign-delivery" class="m-0">
+          <button type="submit" class="btn btn-firmament w-100 py-2">
+            <i class="bi bi-bicycle me-1"></i>Asignar delivery
+          </button>
+        </form>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+</div>

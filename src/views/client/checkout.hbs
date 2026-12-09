@@ -1,0 +1,105 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <span class="eyebrow-pill mb-2">Finalizar compra</span>
+    <h2 class="page-title mb-0">Confirmar pedido</h2>
+  </div>
+  <a href="/client/commerces/{{commerce.id}}/catalog" class="btn btn-outline-firmament">
+    <i class="bi bi-arrow-left me-1"></i>Volver al catálogo
+  </a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="app-card overflow-hidden">
+      <div class="card-header-warm d-flex justify-content-between align-items-center">
+        <span class="fw-bold"><i class="bi bi-geo-alt me-2"></i>Selecciona una dirección de entrega</span>
+        {{#if hasAddresses}}
+        <a href="/client/addresses/new?next=checkout" class="btn btn-sm btn-outline-firmament bg-white">
+          <i class="bi bi-plus-lg me-1"></i>Nueva dirección
+        </a>
+        {{/if}}
+      </div>
+
+      <div class="p-4">
+        {{#if hasAddresses}}
+        <form method="POST" action="/client/checkout" id="confirm-form" class="d-grid gap-2">
+          {{#each addresses}}
+          <label class="address-option" for="addr-{{_id}}">
+            <input class="form-check-input mt-1 flex-shrink-0" type="radio" name="addressId" id="addr-{{_id}}"
+              value="{{_id}}" {{#if checked}}checked{{/if}} required>
+            <div>
+              <div class="fw-bold" style="color: var(--firmament);">{{label}}</div>
+              <div class="small text-muted">{{street}}, {{sector}}, {{city}}</div>
+              {{#if reference}}<div class="small text-muted">Ref: {{reference}}</div>{{/if}}
+            </div>
+          </label>
+          {{/each}}
+        </form>
+        {{else}}
+        <div class="text-center py-4">
+          <div class="kpi-icon mx-auto mb-3"><i class="bi bi-geo-alt"></i></div>
+          <h5 class="fw-bold mb-1">No tienes direcciones registradas</h5>
+          <p class="text-muted small mb-3">Necesitas crear al menos una dirección para poder realizar tu pedido.</p>
+          <a href="/client/addresses/new?next=checkout" class="btn btn-firmament">
+            <i class="bi bi-plus-lg me-1"></i>Crear dirección
+          </a>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="app-card overflow-hidden sticky-top" style="top: 5.25rem;">
+      <div class="card-header-firmament d-flex align-items-center gap-3">
+        {{#if commerce.logo}}
+          <img src="{{commerce.logo}}" alt="{{commerce.name}}" width="42" height="42" class="rounded" style="object-fit:cover;">
+        {{else}}
+          <div class="rounded d-flex align-items-center justify-content-center" style="width:42px;height:42px;background:rgba(250,228,207,0.16);">
+            <i class="bi bi-shop"></i>
+          </div>
+        {{/if}}
+        <div>
+          <div class="small text-white-50">Comercio</div>
+          <div class="fw-bold">{{commerce.name}}</div>
+        </div>
+      </div>
+
+      <div class="p-4">
+        <div class="mb-3">
+          {{#each cart.items}}
+          <div class="d-flex justify-content-between align-items-center py-1 small">
+            <span>{{name}}</span>
+            <span class="fw-semibold">{{formatMoney price}}</span>
+          </div>
+          {{/each}}
+        </div>
+
+        <hr style="border-color: var(--border-warm);">
+
+        <div class="d-flex justify-content-between mb-2 text-muted">
+          <span>Subtotal</span>
+          <span>{{formatMoney totals.subtotal}}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2 text-muted">
+          <span>ITBIS ({{totals.itbis}}%)</span>
+          <span>{{formatMoney totals.itbisAmount}}</span>
+        </div>
+        <div class="d-flex justify-content-between fw-bold fs-5 mt-3 pt-2 border-top"
+          style="border-color: var(--border-warm) !important; color: var(--firmament);">
+          <span>Total</span>
+          <span>{{formatMoney totals.total}}</span>
+        </div>
+      </div>
+
+      <div class="p-4 pt-0 d-flex gap-2">
+        <a href="/client/commerces/{{commerce.id}}/catalog" class="btn btn-outline-firmament">Volver</a>
+        {{#if hasAddresses}}
+        <button type="submit" id="checkout-submit-btn" class="btn btn-firmament flex-grow-1" form="confirm-form">
+          <i class="bi bi-bag-check me-1"></i>Pedir
+        </button>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</div>

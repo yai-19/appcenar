@@ -1,0 +1,69 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <span class="eyebrow-pill mb-2">Categorización</span>
+    <h2 class="page-title mb-0">Mantenimiento de tipos de comercios</h2>
+  </div>
+  <a href="/admin/commerce-types/new" class="btn btn-firmament">
+    <i class="bi bi-plus-lg me-1"></i>Nuevo tipo
+  </a>
+</div>
+
+<div class="app-card overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-app align-middle">
+      <thead>
+        <tr>
+          <th>Icono</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th class="text-center">Comercios</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each types}}
+        <tr>
+          <td>
+            <img src="{{icon}}" alt="{{name}}" width="48" height="48" class="rounded-3 border" style="object-fit:cover;">
+          </td>
+          <td class="fw-semibold">{{name}}</td>
+          <td class="text-muted">{{description}}</td>
+          <td class="text-center">
+            <span class="badge rounded-pill" style="background:var(--autumn);color:var(--firmament);">{{commercesCount}}</span>
+          </td>
+          <td class="text-end">
+            <div class="d-inline-flex gap-1">
+              <a href="/admin/commerce-types/{{_id}}/edit" class="btn btn-sm btn-outline-firmament">Editar</a>
+              <button type="button" class="btn btn-sm btn-outline-danger"
+                data-bs-toggle="modal" data-bs-target="#delete-{{_id}}">Eliminar</button>
+            </div>
+
+            <div class="modal fade text-start" id="delete-{{_id}}" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Eliminar tipo de comercio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                  </div>
+                  <div class="modal-body">
+                    <p class="mb-2">¿Está seguro que desea eliminar este tipo de comercio y todos los comercios asociado a este tipo?</p>
+                    <span class="badge bg-light text-dark border">{{name}}</span>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-firmament" data-bs-dismiss="modal">Cancelar</button>
+                    <form method="POST" action="/admin/commerce-types/{{_id}}/delete" class="m-0">
+                      <button type="submit" class="btn btn-danger">Aceptar</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+        {{else}}
+        <tr><td colspan="5" class="text-center text-muted py-5">No hay tipos de comercio registrados</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

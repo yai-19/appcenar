@@ -5,11 +5,13 @@
   "private": true,
   "main": "server.js",
   "scripts": {
+    "start": "node src/seeders/seed.js && node server.js",
     "dev": "cross-env NODE_ENV=development nodemon server.js",
     "qa": "cross-env NODE_ENV=qa node server.js",
     "seed": "cross-env NODE_ENV=development node src/seeders/seed.js",
     "seed:qa": "cross-env NODE_ENV=qa node src/seeders/seed.js"
   },
+  "engines": { "node": ">=20.19.0" },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "connect-flash": "^0.1.1",

@@ -1,9 +1,55 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-firmament sticky-top shadow-sm">
   <div class="container">
-    <a class="navbar-brand" href="/">AppCenar</a>
-    <form method="POST" action="/auth/logout" class="ms-auto d-flex align-items-center">
-      <span class="text-white me-3">{{sessionUser.userName}} ({{sessionUser.role}})</span>
-      <button class="btn btn-outline-light btn-sm">Cerrar sesión</button>
-    </form>
+    <a class="navbar-brand me-4" href="/">AppCenar</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#appNavbar"
+      aria-controls="appNavbar" aria-expanded="false" aria-label="Mostrar menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="appNavbar">
+      <ul class="navbar-nav me-auto gap-1 my-2 my-lg-0">
+        {{#if (eq sessionUser.role "Client")}}
+          <li class="nav-item"><a class="nav-link" href="/client/home"><i class="bi bi-house-door me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/client/profile"><i class="bi bi-person me-1"></i>Mi perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="/client/orders"><i class="bi bi-bag-check me-1"></i>Mis pedidos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/client/addresses"><i class="bi bi-geo-alt me-1"></i>Mis direcciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="/client/favorites"><i class="bi bi-heart me-1"></i>Mis favoritos</a></li>
+        {{/if}}
+
+        {{#if (eq sessionUser.role "Delivery")}}
+          <li class="nav-item"><a class="nav-link" href="/delivery/home"><i class="bi bi-bicycle me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/delivery/profile"><i class="bi bi-person me-1"></i>Mi perfil</a></li>
+        {{/if}}
+
+        {{#if (eq sessionUser.role "Commerce")}}
+          <li class="nav-item"><a class="nav-link" href="/commerce/home"><i class="bi bi-shop me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/commerce/profile"><i class="bi bi-person-badge me-1"></i>Perfil del comercio</a></li>
+          <li class="nav-item"><a class="nav-link" href="/commerce/categories"><i class="bi bi-tags me-1"></i>Categorías</a></li>
+          <li class="nav-item"><a class="nav-link" href="/commerce/products"><i class="bi bi-box-seam me-1"></i>Productos</a></li>
+        {{/if}}
+
+        {{#if (eq sessionUser.role "Admin")}}
+          <li class="nav-item"><a class="nav-link" href="/admin/home"><i class="bi bi-speedometer2 me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/clients">Clientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/deliveries">Delivery</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/commerces">Comercios</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/configuration">Configuración</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/admins">Administradores</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/commerce-types">Tipos de comercios</a></li>
+        {{/if}}
+      </ul>
+
+      <form method="POST" action="/auth/logout" class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+        <span class="nav-user-pill">
+          <i class="bi bi-person-circle"></i>
+          <span>{{sessionUser.userName}}</span>
+          <span class="opacity-75">· {{sessionUser.role}}</span>
+        </span>
+        <button type="submit" class="btn-logout">
+          <i class="bi bi-box-arrow-right me-1"></i>Cerrar sesión
+        </button>
+      </form>
+    </div>
   </div>
 </nav>

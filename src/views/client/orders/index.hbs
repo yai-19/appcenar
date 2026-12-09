@@ -1,0 +1,51 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <span class="eyebrow-pill mb-2">Historial</span>
+    <h2 class="page-title mb-0">Mis pedidos</h2>
+  </div>
+  <form method="GET" action="/client/orders" class="d-flex align-items-center gap-2 m-0">
+    <label class="small text-muted fw-semibold text-nowrap mb-0">Filtrar:</label>
+    <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+      {{#each statusOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </form>
+</div>
+
+<div class="row g-3">
+  {{#each items}}
+  <div class="col-12">
+    <a href="/client/orders/{{id}}" class="app-card app-card-interactive d-block text-decoration-none p-3 p-md-4">
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        {{#if logo}}
+          <img src="{{logo}}" alt="{{commerceName}}" width="64" height="64" class="rounded-3 border" style="object-fit:cover;border-color:var(--border-subtle)!important;">
+        {{else}}
+          <div class="commerce-logo-box" style="width:64px;height:64px"><i class="bi bi-shop text-muted fs-4"></i></div>
+        {{/if}}
+
+        <div class="flex-grow-1">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="badge {{status.badge}}">{{status.label}}</span>
+            <small class="text-muted">{{formatDate createdAt}}</small>
+          </div>
+          <h5 class="fw-bold mb-1" style="color: var(--firmament);">{{commerceName}}</h5>
+          <small style="color: var(--firmament-muted);">{{productsCount}} producto(s)</small>
+        </div>
+
+        <div class="text-end ms-auto">
+          <div class="fs-5 fw-bold" style="color: var(--firmament);">{{formatMoney total}}</div>
+          <span class="small fw-semibold" style="color: var(--firmament-muted);">Ver detalle <i class="bi bi-chevron-right"></i></span>
+        </div>
+      </div>
+    </a>
+  </div>
+  {{else}}
+  <div class="col-12">
+    <div class="app-card p-5 text-center">
+      <div class="kpi-icon mx-auto mb-3"><i class="bi bi-bag"></i></div>
+      <h5 class="fw-bold mb-1">No tienes pedidos todavía</h5>
+      <p class="text-muted mb-3">Explora los comercios disponibles y realiza tu primer pedido.</p>
+      <a href="/client/home" class="btn btn-firmament">Explorar comercios</a>
+    </div>
+  </div>
+  {{/each}}
+</div>

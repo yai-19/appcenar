@@ -1,0 +1,103 @@
+<div class="hero-autumn mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <span class="eyebrow-pill mb-2"><i class="bi bi-speedometer2"></i>Panel administrativo</span>
+      <h2 class="page-title mb-1">Dashboard</h2>
+      <p class="mb-0" style="color: var(--firmament); opacity: 0.85;">
+        Resumen general de pedidos, comercios, clientes, deliveries y productos en AppCenar.
+      </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/admin/commerce-types" class="btn btn-firmament btn-sm">Tipos de comercios</a>
+      <a href="/admin/configuration" class="btn btn-outline-firmament btn-sm bg-white bg-opacity-75">Configuración ITBIS</a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="kpi-card kpi-card-warm">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <span class="small fw-bold text-uppercase" style="letter-spacing:0.05em;">Pedidos totales</span>
+        <span class="kpi-icon"><i class="bi bi-bag-check"></i></span>
+      </div>
+      <div class="kpi-value">{{stats.orders.total}}</div>
+      <div class="small mt-2" style="opacity:0.8;">Desde el inicio de la plataforma</div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="kpi-card">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <span class="small fw-bold text-uppercase text-muted" style="letter-spacing:0.05em;">Pedidos de hoy</span>
+        <span class="kpi-icon"><i class="bi bi-calendar-day"></i></span>
+      </div>
+      <div class="kpi-value">{{stats.orders.today}}</div>
+      <div class="small text-muted mt-2">Registrados en el día de hoy</div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="kpi-card">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <span class="small fw-bold text-uppercase text-muted" style="letter-spacing:0.05em;">Productos creados</span>
+        <span class="kpi-icon"><i class="bi bi-box-seam"></i></span>
+      </div>
+      <div class="kpi-value">{{stats.products}}</div>
+      <div class="small text-muted mt-2">En todos los comercios</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="app-card p-4 h-100">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h4 class="font-editorial mb-0">Comercios</h4>
+        <a href="/admin/commerces" class="small fw-semibold text-decoration-none" style="color:var(--firmament);">Ver todos →</a>
+      </div>
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:var(--border-subtle)!important;">
+        <span>Activos</span>
+        <span class="badge badge-active rounded-pill px-3 py-1">{{stats.commerces.active}}</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center pt-2">
+        <span>Inactivos</span>
+        <span class="badge badge-inactive rounded-pill px-3 py-1">{{stats.commerces.inactive}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="app-card p-4 h-100">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h4 class="font-editorial mb-0">Clientes</h4>
+        <a href="/admin/clients" class="small fw-semibold text-decoration-none" style="color:var(--firmament);">Ver todos →</a>
+      </div>
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:var(--border-subtle)!important;">
+        <span>Activos</span>
+        <span class="badge badge-active rounded-pill px-3 py-1">{{stats.clients.active}}</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center pt-2">
+        <span>Inactivos</span>
+        <span class="badge badge-inactive rounded-pill px-3 py-1">{{stats.clients.inactive}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="app-card p-4 h-100">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h4 class="font-editorial mb-0">Delivery</h4>
+        <a href="/admin/deliveries" class="small fw-semibold text-decoration-none" style="color:var(--firmament);">Ver todos →</a>
+      </div>
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:var(--border-subtle)!important;">
+        <span>Activos</span>
+        <span class="badge badge-active rounded-pill px-3 py-1">{{stats.deliveries.active}}</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center pt-2">
+        <span>Inactivos</span>
+        <span class="badge badge-inactive rounded-pill px-3 py-1">{{stats.deliveries.inactive}}</span>
+      </div>
+    </div>
+  </div>
+</div>

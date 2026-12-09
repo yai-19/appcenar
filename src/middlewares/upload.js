@@ -4,6 +4,9 @@ const crypto = require('crypto');
 const multer = require('multer');
 
 const ROOT = path.join(__dirname, '..', '..', 'public', 'uploads');
+// La extensión se decide por el tipo de imagen, nunca por el nombre que manda el usuario
+// (así nadie puede subir un .html disfrazado de imagen).
+const EXTENSIONS = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif' };
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
 
@@ -14,7 +17,7 @@ const multerFor = (folder) => {
     storage: multer.diskStorage({
       destination: dest,
       filename: (_req, file, cb) =>
-        cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${path.extname(file.originalname).toLowerCase()}`),
+        cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${EXTENSIONS[file.mimetype] || '.img'}`),
     }),
     limits: { fileSize: MAX_SIZE },
     fileFilter: (_req, file, cb) =>

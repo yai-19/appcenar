@@ -19,7 +19,8 @@ module.exports = {
     pass: process.env.SMTP_PASS,
     from: process.env.MAIL_FROM || process.env.SMTP_USER,
   },
-  // Resend (API HTTP). Si está definida, tiene prioridad sobre SMTP
+  // Brevo y Resend (API HTTP). Prioridad: Brevo -> Resend -> SMTP
+  brevoApiKey: process.env.BREVO_API_KEY,
   resendApiKey: process.env.RESEND_API_KEY,
   admin: {
     userName: process.env.ADMIN_USERNAME || 'admin',

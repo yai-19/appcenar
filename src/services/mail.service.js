@@ -1,7 +1,35 @@
 const nodemailer = require('nodemailer');
-const { smtp, resendApiKey } = require('../config/env');
+const { smtp, brevoApiKey, resendApiKey } = require('../config/env');
 
 let transporter;
+
+// Transporte de Nodemailer que entrega el correo por la API HTTP de Brevo.
+// Railway (plan Hobby) bloquea los puertos SMTP salientes; Brevo se usa por HTTPS y,
+// con un remitente verificado, entrega a cualquier destinatario.
+const brevoTransport = {
+  name: 'brevo',
+  version: '1.0.0',
+  send(mail, callback) {
+    const { subject, html } = mail.data;
+    const envelope = mail.message.getEnvelope();
+    // "AppCenar <correo@dominio>" -> { name: 'AppCenar', email: 'correo@dominio' }
+    const from = String(mail.data.from || '');
+    const match = from.match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/);
+    const sender = match ? { name: match[1] || 'AppCenar', email: match[2] } : { name: 'AppCenar', email: from.trim() };
+    fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': brevoApiKey, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ sender, to: envelope.to.map((email) => ({ email })), subject, htmlContent: html }),
+      signal: AbortSignal.timeout(15000),
+    })
+      .then(async (res) => {
+        const body = await res.text();
+        if (!res.ok) throw new Error(`Brevo respondió ${res.status}: ${body}`);
+        callback(null, { messageId: JSON.parse(body).messageId, envelope });
+      })
+      .catch(callback);
+  },
+};
 
 // Transporte de Nodemailer que entrega el correo por la API HTTP de Resend.
 // Railway (plan Hobby) bloquea los puertos SMTP salientes, por eso no se usa SMTP en producción.
@@ -25,10 +53,12 @@ const resendTransport = {
   },
 };
 
-// Prioridad: Resend -> SMTP -> ninguno (el correo se imprime en consola, útil en desarrollo).
+// Prioridad: Brevo -> Resend -> SMTP -> ninguno (el correo se imprime en consola, útil en desarrollo).
 function getTransporter() {
   if (transporter) return transporter;
-  if (resendApiKey) {
+  if (brevoApiKey) {
+    transporter = nodemailer.createTransport(brevoTransport);
+  } else if (resendApiKey) {
     transporter = nodemailer.createTransport(resendTransport);
   } else if (smtp.host) {
     transporter = nodemailer.createTransport({
